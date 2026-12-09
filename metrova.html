@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metrova – AI, ML and secure cloud</title>
+<meta name="claude:search" content="Multi-page website for Metrova, a startup building agentic AI, machine learning, cloud and cloud security solutions, and its social media agent product Zorvyn. Visitors browse Home, Solutions (tabbed), Zorvyn, Security, About and Contact pages, try a quick solution finder, a Zorvyn approval demo and send an enquiry. Clean editorial look in warm paper tones with a vermilion accent, similar to a consultancy or SaaS marketing site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Hanken+Grotesk:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{--bg:#fff;--ink:#14151a;--mute:#4a4c56;--line:#e3e3e6;--acc:#c93a06;--card:#f6f6f8;--dk:#14151a;--dkt:#f5f4f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0e0f12;--ink:#f3f2ee;--mute:#a9abb5;--line:#2a2c34;--acc:#ff7a45;--card:#181a20;--dk:#181a20;--dkt:#f3f2ee}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acc);color:#fff}
+.hd{font-family:'Bricolage Grotesque','Hanken Grotesk',sans-serif;font-weight:700;letter-spacing:-.04em}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;min-height:72px}
+.logo{font-size:24px}.logo b{color:var(--acc)}
+.nl{display:flex;gap:30px;align-items:center;font-size:15px}
+.nl a{padding:4px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.nl a:hover,.nl a[aria-current]{background-size:100% 2px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;font:500 16px 'Hanken Grotesk',sans-serif;border:1px solid var(--ink);cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.bp{background:var(--ink);color:var(--bg)}.bp:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.bo{background:transparent;color:var(--ink)}.bo:hover{background:var(--ink);color:var(--bg)}
+.nl .btn{min-height:40px;padding:0 20px;font-size:15px;background:var(--ink);color:var(--bg);background-image:none}
+.mb{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:46px;height:46px;color:var(--ink);cursor:pointer}
+.pg{animation:in .6s cubic-bezier(.2,.8,.2,1)}.pg[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.lab{font-size:14px;font-weight:600;color:var(--acc);margin:0 0 18px}
+h1,h2,h3{margin:0}
+.h1{font-size:clamp(42px,7.4vw,100px);line-height:.99}
+.h2{font-size:clamp(32px,4.4vw,56px);line-height:1.05}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.6;color:var(--mute);margin:0}
+.sec{padding:96px 0;border-top:1px solid var(--line)}
+.hero{padding:72px 0 88px}
+.hrow{display:flex;gap:40px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;margin-top:44px}
+.badge{position:relative;width:160px;height:160px;flex:none}
+.badge svg.t{width:100%;height:100%;animation:spin 26s linear infinite}
+.badge text{font-size:13px;font-weight:600;fill:var(--ink);letter-spacing:.14em}
+.badge a{position:absolute;inset:40px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.badge a:hover{transform:scale(1.12)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}
+.ln>span{display:block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{transform:none}}
+.fade{opacity:0;transform:translateY(14px);animation:fd .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fd{to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.chip{border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:12px 20px;font:500 16px 'Hanken Grotesk',sans-serif;cursor:pointer;transition:all .2s;min-height:46px}
+.chip:hover{background:var(--line)}.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.res{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 30px;display:flex;gap:24px;justify-content:space-between;align-items:center;flex-wrap:wrap;min-height:120px}
+.res h3{font-size:26px;margin-bottom:6px}.res p{margin:0;color:var(--mute);max-width:560px}
+.find{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;margin-top:36px;align-items:stretch}
+.fopts{display:grid;gap:10px;align-content:start}
+.fo{display:flex;align-items:center;gap:16px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:16px 20px;min-height:68px;cursor:pointer;font:600 17px 'Hanken Grotesk',sans-serif;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}
+.fo:hover{border-color:var(--ink);transform:translateX(4px)}
+.fo::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mute);transition:border-color .2s,background .2s}
+.fo[aria-checked="true"]{border-color:var(--ink);background:var(--card)}
+.fo[aria-checked="true"]::before{border-color:var(--acc);background:radial-gradient(circle,var(--acc) 0 5px,transparent 6px)}
+.fo small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+.fres{background:var(--ink);color:var(--bg);border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:18px}
+.fres.sw{animation:in .45s cubic-bezier(.2,.8,.2,1)}
+.fres .tg{font-size:13px;font-weight:600;color:#ff9a6e}
+.fres h3{font-size:clamp(28px,3.2vw,40px)}
+.fres p{margin:0;opacity:.8}
+.fs{border-top:1px solid rgba(255,255,255,.2);padding-top:16px}
+.fs small{display:block;font-weight:600;font-size:13px;opacity:.65;margin-bottom:6px}
+.fres ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.fres li{display:flex;gap:12px}.fres li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#ff9a6e;margin-top:9px}
+.fb{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.fb .btn{border-color:#f3f2ee}
+.fb .p{background:var(--acc);border-color:var(--acc);color:#fff}
+.fb .o{background:transparent;color:var(--bg)}.fb .o:hover{background:var(--bg);color:var(--ink)}
+@media (max-width:820px){.find{grid-template-columns:1fr}}
+.rows{border-top:1px solid var(--ink);margin-top:48px}
+.row{display:grid;grid-template-columns:60px 1fr 1.2fr 40px;gap:20px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--ink);cursor:pointer;background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 0 no-repeat;transition:background-size .45s cubic-bezier(.2,.8,.2,1),color .3s,padding .3s}
+.row:hover{background-size:100% 100%;color:var(--bg);padding-inline:18px}
+.row small{opacity:.6;font-size:14px}.row h3{font-size:clamp(24px,3vw,38px)}.row p{margin:0;opacity:.8}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;margin-top:48px}
+.steps div{position:relative;border-top:1px solid var(--ink);padding-top:30px}
+.steps div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--acc)}
+.steps h3{font-size:24px;margin-bottom:8px}.steps p{margin:0;color:var(--mute)}
+.dk{background:var(--dk);color:var(--dkt);border-top:0}.dk .lead{color:#a9abb5}.dk .lab{color:#ff7a45}
+.band{padding:88px 0;text-align:center}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:40px 0 28px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.tab{background:none;border:0;border-radius:999px;padding:11px 20px;font:500 16px 'Hanken Grotesk',sans-serif;color:var(--ink);cursor:pointer;min-height:46px;transition:background .2s}
+.tab:hover{background:var(--line)}.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.panel{display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+.panel h3{font-size:clamp(28px,3.4vw,44px);margin-bottom:16px}
+.ls{list-style:none;margin:0 0 28px;padding:0}
+.ls li{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:17px}
+.ls li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-top:9px}
+.ph{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 4px}
+.acc details{border-bottom:1px solid var(--line)}.acc details:first-child{border-top:1px solid var(--line)}
+.acc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;font:700 clamp(20px,2.4vw,26px) 'Bricolage Grotesque',sans-serif;letter-spacing:-.025em;min-height:60px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font:400 30px 'Hanken Grotesk',sans-serif;color:var(--acc);transition:transform .3s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc details p{margin:0 0 26px;color:var(--mute);max-width:720px;font-size:17px}
+.dk .acc details,.dk .acc details:first-child{border-color:#2c2e37}.dk .acc details p{color:#a9abb5}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-5px);border-color:var(--ink)}
+.card h3{font-size:22px;margin-bottom:8px}.card p{margin:0;color:var(--mute)}
+.av{width:64px;height:64px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font:700 20px 'Bricolage Grotesque',sans-serif;margin-bottom:18px}
+.card:hover .av{background:var(--acc);color:#fff}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:64px}
+form{display:grid;gap:20px}
+label{display:grid;gap:8px;font-weight:600;font-size:15px}
+input,select,textarea{font:400 17px 'Hanken Grotesk',sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:50px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+textarea{min-height:140px;resize:vertical}
+.err{color:var(--acc);font-size:14px;font-weight:500;min-height:1em}
+.ok{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:8px}
+.info p{margin:0 0 22px;color:var(--mute)}.info b{display:block;color:var(--ink);margin-bottom:2px}
+.ft{background:var(--card);border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.ft .fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.4fr;gap:48px;padding:72px 0 48px}
+.ft h4{margin:0 0 18px;font:600 14px 'Hanken Grotesk',sans-serif;color:var(--ink)}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ft a{transition:color .2s}.ft a:hover{color:var(--acc)}
+.ft .fl{font-size:28px;color:var(--ink);display:inline-block;margin-bottom:14px}
+.ft p{margin:0 0 14px;max-width:340px;line-height:1.6}
+.so{display:flex;gap:10px;margin-top:22px}
+.ft .so a{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);background:var(--bg);transition:background .25s,color .25s,transform .25s,border-color .25s}
+.ft .so a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-3px)}
+.nf{display:flex;gap:8px;margin-top:4px}
+.nf input{min-height:46px;border-radius:999px;padding:0 18px;font-size:15px}
+.nf button{flex:none;min-height:46px;padding:0 20px;font-size:15px}
+.fm{min-height:20px;font-size:14px;margin-top:8px;color:var(--acc);font-weight:500}
+.fbot{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding:24px 0 32px;font-size:14px}
+@media (max-width:900px){.ft .fg{grid-template-columns:1fr 1fr;gap:40px}}
+@media (max-width:560px){.ft .fg{grid-template-columns:1fr}.nf{flex-direction:column}}
+.steps[hidden]{display:none}
+.nav{transition:box-shadow .3s}.nav.sc{box-shadow:0 8px 28px rgba(0,0,0,.07)}
+.stp{margin-top:48px}
+.sb{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sbt{position:relative;background:none;border:0;border-bottom:2px solid var(--line);text-align:left;padding:0 0 18px;min-height:64px;cursor:pointer;color:var(--mute);font:600 14px 'Hanken Grotesk',sans-serif;opacity:.75;transition:opacity .2s}
+.sbt:hover,.sbt[aria-selected="true"]{opacity:1}
+.sbt b{display:block;margin-top:4px;color:var(--ink);font:700 clamp(18px,2vw,24px) 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
+.sbt i{position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--acc)}
+.sbt.dn i{width:100%}
+.sbt[aria-selected="true"] i{width:100%;animation:fillb 6s linear}
+.stp.man .sbt i{animation:none!important}
+@keyframes fillb{from{width:0}}
+.sp{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;margin-top:36px;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+.sp h3{font-size:clamp(26px,3vw,38px);margin-bottom:10px}.sp p{margin:0;color:var(--mute)}
+.sp small{display:block;font-weight:600;font-size:13px;color:var(--acc);margin-bottom:10px}
+.sp ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--mute)}
+.sp li{display:flex;gap:12px}.sp li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-top:9px}
+.top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;border:0;background:var(--bg);box-shadow:0 8px 28px rgba(0,0,0,.16);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .3s,transform .3s;z-index:12;color:var(--ink)}
+.top.on{opacity:1;pointer-events:auto;transform:none}
+.top svg{position:absolute;inset:3px;width:48px;height:48px;transform:rotate(-90deg)}
+.top .tr{fill:none;stroke:var(--line);stroke-width:3}.top .tp{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round}
+.top span{position:relative;font-size:20px;display:block;transition:transform .2s}.top:hover span{transform:translateY(-3px)}
+.cnt{font-weight:400;font-size:13px;color:var(--mute);text-align:right}
+@media (max-width:820px){.sb{grid-template-columns:repeat(2,1fr)}.sp{grid-template-columns:1fr;gap:26px}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:820px){.mb{display:block}.nl{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:16px 32px 24px;flex-direction:column;align-items:flex-start;gap:18px}.nl.open{display:flex}.panel,.two{grid-template-columns:1fr;gap:36px}.row{grid-template-columns:1fr}.row span{display:none}.w{padding:0 22px}.nl{padding-inline:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ln>span,.fade{transform:none!important;opacity:1!important}.rv{opacity:1;transform:none}}
+
+/* ===== MOTION LAYER ===== */
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes fl{to{transform:translate(70px,50px) scale(1.25)}}
+@keyframes drift{to{background-position:56px 56px}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes shine{to{left:130%}}
+@keyframes gs{to{background-position:200% 0}}
+@keyframes pls{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+@keyframes pop{from{transform:scale(.4)}60%{transform:scale(1.25)}}
+@keyframes glow{50%{opacity:.55;transform:scale(1.15)}}
+.hero{position:relative;overflow:hidden}.hero>.w{position:relative;z-index:1}
+.orbs{position:absolute;inset:0;pointer-events:none;z-index:0}
+.orbs::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--line) 1.5px,transparent 1.6px) 0 0/28px 28px;-webkit-mask:radial-gradient(ellipse at 70% 40%,#000,transparent 70%);mask:radial-gradient(ellipse at 70% 40%,#000,transparent 70%);animation:drift 6s linear infinite}
+.orbs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.26;animation:fl 14s ease-in-out infinite alternate;translate:calc(var(--mx,0)*40px) calc(var(--my,0)*40px)}
+.orbs i:nth-child(1){width:420px;height:420px;background:var(--acc);right:-80px;top:-60px}
+.orbs i:nth-child(2){width:340px;height:340px;background:#6a5cff;left:-100px;bottom:-80px;animation-duration:18s;animation-delay:-4s;translate:calc(var(--mx,0)*-50px) calc(var(--my,0)*-30px)}
+.orbs i:nth-child(3){width:240px;height:240px;background:#ffb347;left:45%;top:30%;animation-duration:11s;opacity:.16}
+.gt{background:linear-gradient(90deg,var(--ink),var(--acc),#6a5cff,var(--ink)) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gs 5s linear infinite}
+.logo b{display:inline-block;animation:pls 2s ease-in-out infinite}
+.nl a{opacity:0;animation:up .6s cubic-bezier(.2,.8,.2,1) forwards}
+.nl a:nth-child(2){animation-delay:.08s}.nl a:nth-child(3){animation-delay:.16s}.nl a:nth-child(4){animation-delay:.24s}.nl a:nth-child(5){animation-delay:.32s}
+.badge{translate:0 calc(var(--sy,0)*-.12px)}
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;white-space:nowrap;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq div{display:inline-flex;animation:mq 28s linear infinite}.mq:hover div{animation-play-state:paused}
+.mq span{font:700 clamp(28px,4vw,52px) 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;padding:0 22px;display:inline-flex;align-items:center;gap:44px}
+.mq span::after{content:"";width:26px;height:26px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.9 15.5A2 2 0 0 0 8.5 14.1l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6A2 2 0 0 0 9.9 8.5l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.9 15.5A2 2 0 0 0 8.5 14.1l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6A2 2 0 0 0 9.9 8.5l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z'/%3E%3C/svg%3E") center/contain no-repeat;animation:pls 2.4s ease-in-out infinite}
+.mq span:nth-child(even){color:var(--mute);opacity:.45}
+.btn{position:relative;overflow:hidden;transition:background .25s,color .25s,transform .25s,translate .3s cubic-bezier(.2,.8,.2,1)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);pointer-events:none}
+.btn:hover::after{animation:shine .7s}.btn:active{transform:scale(.96)}
+.row span:last-child{display:inline-block;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.row:hover span:last-child{transform:translateX(12px) scale(1.3)}
+.row h3{transition:transform .4s cubic-bezier(.2,.8,.2,1)}.row:hover h3{transform:translateX(8px)}
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--acc) 18%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+.sr{opacity:0}.sr.in{opacity:1;animation:up .85s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0s)}
+.sp>*,.panel>*,.fres>*{animation:up .7s cubic-bezier(.2,.8,.2,1) backwards}
+.sp>*:nth-child(2),.panel>*:nth-child(2),.fres>*:nth-child(2){animation-delay:.1s}
+.sp>*:nth-child(3),.fres>*:nth-child(3){animation-delay:.2s}.fres>*:nth-child(4){animation-delay:.3s}.fres>*:nth-child(5){animation-delay:.4s}
+.ls li{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}
+.ls li:nth-child(2){animation-delay:.08s}.ls li:nth-child(3){animation-delay:.16s}.ls li:nth-child(4){animation-delay:.24s}
+.fo[aria-checked="true"]::before{animation:pop .4s ease}
+.steps div::before{animation:pls 2.4s ease-in-out infinite}
+.band.dk{position:relative;overflow:hidden}.band .w{position:relative;z-index:1}
+.band.dk::before{content:"";position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-310px;border-radius:50%;background:radial-gradient(circle,var(--acc),transparent 65%);opacity:.3;animation:glow 5s ease-in-out infinite;pointer-events:none}
+.acc summary{transition:color .25s,padding-left .3s}.acc summary:hover{color:var(--acc);padding-left:10px}
+.acc details p{animation:up .45s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.sr,.nl a{opacity:1}.badge,.orbs i{translate:none}}
+
+/* ===== FINDER REFRESH ===== */
+.fo{position:relative;overflow:hidden;transition:border-color .2s,background .3s,color .3s,transform .3s}
+.fo[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);transform:translateX(6px)}
+.fo[aria-checked="true"] small{color:var(--bg);opacity:.7}
+.fo[aria-checked="true"]::before{border-color:var(--acc)}
+.fo::after{content:"";margin-left:auto;width:20px;height:20px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .25s}
+.fo:hover::after,.fo[aria-checked="true"]::after{opacity:1;transform:none}
+.fres{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--ink),color-mix(in srgb,var(--ink) 88%,var(--acc)))}
+.fres::before{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:var(--acc);filter:blur(70px);opacity:.35;animation:fl 9s ease-in-out infinite alternate;pointer-events:none}
+.fres>*{position:relative}
+.fres .tg{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border:1px solid rgba(255,154,110,.5);border-radius:999px}
+.fres .tg::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff9a6e;animation:pls 1.6s ease-in-out infinite}
+@media (max-width:820px){
+.fopts{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:10px;margin:0 -22px;padding:4px 22px 8px;scrollbar-width:none}
+.fopts::-webkit-scrollbar{display:none}
+.fo{flex:none;scroll-snap-align:center;min-height:50px;padding:0 20px;border-radius:999px;font-size:16px;white-space:nowrap}
+.fo::before,.fo::after,.fo small{display:none}
+.fo[aria-checked="true"]{transform:none;background:var(--acc);border-color:var(--acc);color:#fff}
+.fres{padding:28px 24px}
+}
+
+.fo::before{display:none}
+.fo .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--card);color:var(--acc);display:grid;place-items:center;transition:background .3s,color .3s,transform .3s}
+.fo .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fo:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.fo[aria-checked="true"] .ic{background:rgba(255,255,255,.14);color:#ff9a6e}
+.fo[aria-checked="true"] .ic svg{animation:pop .45s ease}
+@media (max-width:820px){.fo .ic{width:28px;height:28px;background:none;color:inherit}.fo .ic svg{width:20px;height:20px}.fo{gap:10px}.fo[aria-checked="true"] .ic{background:none;color:#fff}.fo:hover .ic{transform:none}}
+.top .ar{position:relative;display:block;transition:transform .2s}.top:hover .ar{transform:translateY(-3px)}
+.top .ar svg{position:static;width:20px;height:20px;transform:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.row .ra{display:inline-flex}.row .ra svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== HAMBURGER ===== */
+.mb{position:relative;transition:background .35s,color .35s,border-color .35s,transform .2s,border-radius .35s}
+.mb:active{transform:scale(.9)}
+.bars{position:absolute;left:50%;top:50%;width:20px;height:14px;margin:-7px 0 0 -10px}
+.bars i{position:absolute;left:0;height:2px;width:100%;border-radius:2px;background:currentColor;transition:transform .45s cubic-bezier(.65,0,.35,1),opacity .25s,width .3s cubic-bezier(.65,0,.35,1),top .45s cubic-bezier(.65,0,.35,1)}
+.bars i:nth-child(1){top:0}.bars i:nth-child(2){top:6px;width:70%}.bars i:nth-child(3){top:12px;width:85%}
+.mb:hover .bars i:nth-child(2),.mb:hover .bars i:nth-child(3){width:100%}
+.mb[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);border-radius:50%}
+.mb[aria-expanded="true"] .bars i:nth-child(1){top:6px;transform:rotate(45deg)}
+.mb[aria-expanded="true"] .bars i:nth-child(2){opacity:0;transform:translateX(-12px);width:0}
+.mb[aria-expanded="true"] .bars i:nth-child(3){top:6px;width:100%;transform:rotate(-45deg)}
+@media (max-width:820px){
+.nl{display:flex;visibility:hidden;opacity:0;clip-path:inset(0 0 100% 0);box-shadow:0 24px 40px rgba(0,0,0,.12);transition:clip-path .55s cubic-bezier(.65,0,.35,1),opacity .3s,visibility 0s .55s}
+.nl.open{visibility:visible;opacity:1;clip-path:inset(0 0 -40px 0);transition:clip-path .55s cubic-bezier(.65,0,.35,1),opacity .2s,visibility 0s}
+.nl a{animation:none;opacity:0;transform:translateX(-22px);font:600 clamp(26px,8vw,34px) 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.nl a.btn{font:500 17px 'Hanken Grotesk',sans-serif;letter-spacing:0;margin-top:6px}
+.nl.open a{opacity:1;transform:none}
+.nl.open a:nth-child(1){transition-delay:.12s}.nl.open a:nth-child(2){transition-delay:.19s}.nl.open a:nth-child(3){transition-delay:.26s}.nl.open a:nth-child(4){transition-delay:.33s}.nl.open a:nth-child(5){transition-delay:.4s}
+}
+
+/* ===== INNER PAGES MOTION ===== */
+:root{interpolate-size:allow-keywords}
+@keyframes ping{0%{transform:scale(.55);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes wp{0%{transform:scaleX(0);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}50.01%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.wipe{position:fixed;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--acc),#6a5cff);z-index:40;transform:scaleX(0);pointer-events:none}
+.wipe.go{animation:wp .8s cubic-bezier(.65,0,.35,1)}
+.wd{display:inline-block;animation:up .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*.06s + .1s)}
+.shield{display:none;position:absolute;right:7%;top:50%;width:220px;height:220px;margin-top:-90px;pointer-events:none;z-index:0}
+.shield i{position:absolute;inset:0;border:2px solid var(--acc);border-radius:50%;opacity:0;animation:ping 3.6s ease-out infinite}
+.shield i:nth-child(2){animation-delay:1.2s}.shield i:nth-child(3){animation-delay:2.4s}
+.shield svg{position:absolute;inset:40px;width:140px;height:140px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:bob 4s ease-in-out infinite}
+.shield path{stroke-dasharray:100;stroke-dashoffset:100;animation:dr 1.6s .4s cubic-bezier(.65,0,.35,1) forwards}
+@media (min-width:1100px){.shield{display:block}}
+.big{width:60px;height:60px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--acc);display:grid;place-items:center;margin-bottom:22px;transition:background .3s,color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.big svg,.ic2 svg,.tab svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.big svg{width:28px;height:28px;animation:bob 4s ease-in-out infinite}
+.card:hover .big,.panel .big{background:var(--acc);color:#fff;transform:rotate(-6deg) scale(1.06)}
+.panel .big{animation:pop .5s ease}
+.tab{display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s,transform .25s}.tab svg{width:18px;height:18px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tab:hover{transform:translateY(-2px)}.tab:hover svg{transform:rotate(-12deg) scale(1.15)}
+.ic2{flex:none;width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--acc);display:grid;place-items:center;transition:background .3s,color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.ic2 svg{width:22px;height:22px}
+#p-security summary{justify-content:flex-start;gap:18px}#p-security summary::after{margin-left:auto}
+#p-security details[open] .ic2,#p-security summary:hover .ic2{background:var(--acc);color:#fff;transform:rotate(-8deg) scale(1.08)}
+details::details-content{block-size:0;overflow:hidden;transition:block-size .45s cubic-bezier(.65,0,.35,1),content-visibility .45s allow-discrete}
+details[open]::details-content{block-size:auto}
+.info p{display:flex;gap:18px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:18px;margin:0 0 14px;background:var(--card);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.info p:hover{transform:translateX(8px);border-color:var(--ink)}.info p:hover .ic2{background:var(--acc);color:#fff;transform:rotate(-8deg) scale(1.08)}
+.info p>span{display:block;color:var(--mute)}
+label{transition:color .25s}label:focus-within{color:var(--acc)}
+form input,form select,form textarea{transition:border-color .2s,box-shadow .2s,transform .25s}form input:focus,form select:focus,form textarea:focus{transform:translateY(-2px)}
+.shake{animation:shk .45s;border-color:var(--acc)!important}
+#f>label,#f>div{animation:up .7s cubic-bezier(.2,.8,.2,1) backwards}
+#f>*:nth-child(2){animation-delay:.07s}#f>*:nth-child(3){animation-delay:.14s}#f>*:nth-child(4){animation-delay:.21s}#f>*:nth-child(5){animation-delay:.28s}#f>*:nth-child(6){animation-delay:.35s}
+.ok{display:flex;gap:16px;align-items:center;animation:up .6s cubic-bezier(.2,.8,.2,1)}.ok[hidden]{display:none}
+.ck{flex:none;width:44px;height:44px;fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ck circle{stroke-dasharray:63;stroke-dashoffset:63;animation:dr .6s .1s forwards}.ck path{stroke-dasharray:20;stroke-dashoffset:20;animation:dr .4s .6s forwards}
+.av{position:relative}.av::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed var(--acc);opacity:0;transition:opacity .3s}.card:hover .av::after{opacity:1;animation:spin 6s linear infinite}
+.ft ul a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s,color .2s}.ft ul a:hover{background-size:100% 1px}
+@media (prefers-reduced-motion:reduce){.shield svg path{stroke-dashoffset:0}.ck circle,.ck path{stroke-dashoffset:0}}
+
+/* ===== SCROLL MOTION ===== */
+.nav{position:sticky;transition:box-shadow .3s,transform .5s cubic-bezier(.65,0,.35,1)}
+.nav.hide{transform:translateY(-100%)}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--acc),#6a5cff);transform:scaleX(var(--p,0));transform-origin:left}
+.orbs{translate:0 calc(var(--sy,0)*.22px)}
+.hero h1{translate:0 calc(var(--sy,0)*.14px);opacity:max(0,calc(1 - var(--sy,0)/620))}
+.hero .lead{translate:0 calc(var(--sy,0)*.08px)}
+.badge svg.t{rotate:calc(var(--sy,0)*.25deg)}
+.mq span{transform:skewX(calc(var(--v,0)*-.35deg))}
+.sw{opacity:var(--o,1)}
+.band.dk::before{scale:calc(.7 + var(--bs,0)*.6)}
+.rows .row h3{will-change:transform}
+@media (prefers-reduced-motion:reduce){.hero h1{opacity:1}}
+
+/* ===== TYPOGRAPHY ===== */
+:root{--serif:'Instrument Serif','Iowan Old Style',Georgia,serif}
+body{font-size:17px;line-height:1.6;font-kerning:normal;font-feature-settings:"kern","liga","calt";text-rendering:optimizeLegibility;font-optical-sizing:auto;-webkit-text-size-adjust:100%;hanging-punctuation:first}
+.hd{font-weight:640;font-optical-sizing:auto;font-stretch:94%;letter-spacing:-.035em}
+.h1{font-size:clamp(46px,8.2vw,116px);line-height:.96;letter-spacing:-.05em;text-wrap:balance}
+.h2{line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.sf{font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;letter-spacing:-.015em;font-size:1.1em;line-height:.9;color:var(--acc)}
+.dk .sf{color:#ff9a6e}
+.lab{display:flex;align-items:center;gap:12px;width:fit-content;font:600 12.5px/1 'Hanken Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.16em}
+.lab::before{content:"";width:30px;height:1.5px;background:currentColor;transform-origin:left;animation:lnx .9s cubic-bezier(.65,0,.35,1) backwards .2s}
+@keyframes lnx{from{transform:scaleX(0)}}
+.lead{font-size:clamp(18px,2.1vw,22px);line-height:1.58;font-weight:400;letter-spacing:-.005em;max-width:62ch}
+.hrow .lead{max-width:34em}
+.band .lead{margin-inline:auto}
+.btn,.chip,.tab,.fo{letter-spacing:.005em;font-weight:600}
+.row small,.sbt,.cnt,.sbt b{font-variant-numeric:tabular-nums}
+.row small{font:600 13px 'Hanken Grotesk',sans-serif;letter-spacing:.14em;opacity:.55}
+.row h3,.steps h3,.card h3,.sp h3,.panel h3{letter-spacing:-.035em;line-height:1.05}
+.row p,.card p,.steps p,.sp p,.acc details p,.res p,.fres p{line-height:1.6;max-width:62ch}
+.acc details p{font-size:18px}
+.ph,.sp small,.fs small,.fres .tg,.ft h4{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600}
+.fres .tg{letter-spacing:.12em}
+.sbt{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.sbt b{font-size:clamp(19px,2.2vw,26px);letter-spacing:-.035em;text-transform:none;margin-top:6px}
+.nl a{font-weight:500;letter-spacing:.005em}
+.logo{letter-spacing:-.05em;font-weight:760}
+label{letter-spacing:.01em}
+.err,.fm{letter-spacing:.01em}
+.ft p,.ft li{line-height:1.65}
+.info b{font:700 12px 'Hanken Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px;color:var(--mute)}
+.info p>span{color:var(--ink);font-size:17px}
+.ls li{line-height:1.45}
+::selection{background:var(--acc);color:#fff}
+@media (max-width:560px){body{font-size:16px}p{hyphens:auto}.lab{font-size:12px}}
+
+/* ===== REAL MOTION (springs, physics) ===== */
+:root{--spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.112,1.122 24.3%,1.116,1.088,1.051 32.8%,1.014 39.6%,.998 45%,.994 54%,1.001 69.8%,1)}
+.sr.in,.wd,.sp>*,.panel>*,.fres>*,.ls li,#f>label,#f>div,.ok{animation-timing-function:var(--spring)}
+.net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.g4{perspective:1000px}
+.card.rv{transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1),rotate .6s var(--spring),scale .5s var(--spring),border-color .35s}
+.cur{position:fixed;left:0;top:0;width:36px;height:36px;border:1.5px solid var(--acc);border-radius:50%;pointer-events:none;z-index:60;opacity:0;transition:opacity .3s,background .25s,border-color .25s;will-change:transform}
+.cur.big{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.cur.txt{border-radius:3px}
+.rp{position:absolute;border-radius:50%;background:currentColor;opacity:.28;transform:scale(0);animation:rpl .65s ease-out forwards;pointer-events:none}
+@keyframes rpl{to{transform:scale(4.5);opacity:0}}
+
+/* ===== ZORVYN ===== */
+.zhome{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.zchips{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.zchips span{font:600 clamp(18px,2vw,24px) 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;padding:14px 24px;border:1px solid #3a3d47;border-radius:999px;color:#f3f2ee;animation:bob 5s ease-in-out infinite}
+.zchips span:nth-child(2n){animation-delay:-1.2s;border-color:var(--acc);color:#ff9a6e}.zchips span:nth-child(3n){animation-delay:-2.4s}.zchips span:nth-child(4){animation-delay:-3.2s}
+.zh{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.zd{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 30px 70px rgba(0,0,0,.12);display:grid;gap:12px;animation:up .9s .3s cubic-bezier(.2,.8,.2,1) backwards}
+.zbar{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--mute);padding-bottom:6px}
+.zbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}.zbar i:first-child{background:var(--acc)}.zbar span{margin-left:10px}
+.zst{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px;font-weight:500;min-height:46px}
+.zdot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--acc);animation:pls 1.4s ease-in-out infinite}
+#zt{animation:up .5s cubic-bezier(.2,.8,.2,1)}
+.zp{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px;transition:border-color .3s,background .3s}
+.zp p{margin:0;font-size:15.5px;line-height:1.5}
+.zm{display:flex;align-items:center;gap:10px;font-size:14px}.zm small{color:var(--mute)}
+.pill{margin-left:auto;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--card);color:var(--mute);transition:background .3s,color .3s}
+.pill::before{content:"Needs review"}
+.zp.ok2{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.zp.ok2 .pill{background:var(--acc);color:#fff;animation:pop .4s ease}.zp.ok2 .pill::before{content:"Scheduled"}
+.zbtn{justify-self:start;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 14.5px 'Hanken Grotesk',sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.zbtn::after{content:"Approve"}.zbtn:hover{background:var(--acc);border-color:var(--acc);color:#fff}.zbtn:active{transform:scale(.95)}
+.zp.ok2 .zbtn{background:transparent;color:var(--ink)}.zp.ok2 .zbtn::after{content:"Undo"}
+.zf{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600;color:var(--mute);padding-top:4px;font-variant-numeric:tabular-nums}
+.zbr{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}.zbr i{display:block;height:100%;width:0;background:var(--acc);border-radius:6px;transition:width .6s var(--spring)}
+@media (max-width:900px){.zhome,.zh{grid-template-columns:1fr;gap:40px}.zchips{justify-content:flex-start}}
+.nl a:nth-child(6){animation-delay:.4s}
+@media (max-width:820px){.nl.open a:nth-child(6){transition-delay:.47s}}
+
+/* ===== PRODUCTS ===== */
+.crumb{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--mute);margin-bottom:26px;transition:color .2s,transform .3s}
+.crumb:hover{color:var(--acc);transform:translateX(-4px)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.pgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+.pcard{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:340px;padding:clamp(26px,3.4vw,44px);background:var(--card);border:1px solid var(--line);border-radius:28px;transition:transform .5s var(--spring),border-color .3s,background .3s}
+.pcard:hover{transform:translateY(-6px);border-color:var(--ink)}
+.pcard::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:var(--acc);filter:blur(80px);opacity:.14;transition:opacity .4s,transform .6s;pointer-events:none}
+.pcard:hover::after{opacity:.4;transform:scale(1.3)}
+.pcard>*{position:relative}
+.ptag{display:inline-block;font:600 12px 'Hanken Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--acc);padding:7px 12px;border:1px solid currentColor;border-radius:999px}
+.pname{font-size:clamp(44px,6vw,84px);line-height:.95;margin:22px 0 16px;letter-spacing:-.05em}
+.pcard p{margin:0 0 18px;color:var(--mute);max-width:46ch;font-size:18px}
+.pcard .ls{margin:0}
+.pfoot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.pfoot .btn{pointer-events:none}.pcard:hover .pfoot .bp{background:var(--acc);border-color:var(--acc);color:#fff}.pcard:hover .pfoot .bo{background:var(--ink);color:var(--bg)}
+.plink{display:inline-flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s,color .2s}.plink:hover{color:var(--acc);background-size:100% 1.5px}
+.pc-dk{background:#181a20;border-color:#2c2e37;color:#f3f2ee;flex-direction:row;align-items:flex-end;min-height:0}
+.pc-dk .pname{margin-bottom:12px}.pc-dk p{color:#a9abb5;margin:0}.pc-dk:hover{border-color:#f3f2ee}
+.pgo{flex:none;width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;transition:transform .5s var(--spring)}.pgo svg{width:26px;height:26px}.pc-dk:hover .pgo{transform:rotate(45deg) scale(1.12)}
+.pc-dk .ptag{color:#ff9a6e}
+.pcard.pc-dk{width:100%}
+.pcard.pc-dk .pname,.pcard.pc-dk div{max-width:640px}
+.pcard.pc-dk.rv{transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.pcard.rv{transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+.pcard.rv.in:hover{transform:translateY(-6px)}
+.psoon{border-style:dashed;background:transparent}.psoon .pname{color:var(--mute)}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr}.pcard{min-height:0}.pc-dk{flex-direction:column;align-items:flex-start}}
+
+/* ===== PROFESSIONAL REFINEMENT ===== */
+:root{--line:#e5e6ea;--card:#f7f7f9;--mute:#555866;--spring:cubic-bezier(.22,.7,.2,1);--r:14px;--sh:0 1px 2px rgba(16,18,27,.04),0 8px 24px rgba(16,18,27,.06)}
+:root[data-theme="dark"]{--line:#262932;--card:#15171c}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+/* calm the novelty effects */
+.cur,.rp{display:none!important}
+.btn{translate:none!important}
+.card,.pcard{rotate:none!important;scale:none!important}
+.nav.hide{transform:none!important}
+.hero h1{translate:none!important;opacity:1!important}.hero .lead,.orbs,.badge{translate:none!important}
+.badge svg.t{rotate:none}
+.mq span{transform:none!important}
+.sw{opacity:1!important}
+.gt{background:none;-webkit-text-fill-color:currentColor;color:inherit;animation:none}
+.sf{color:inherit;font-size:1.06em}.dk .sf{color:inherit}
+.logo b,.steps div::before,.zdot,.zchips span,.fres .tg::before{animation:none}
+.orbs i{opacity:.1;filter:blur(90px)}.orbs i:nth-child(2){background:var(--acc);opacity:.07}.orbs i:nth-child(3){display:none}
+.orbs::before{opacity:.5}
+.net{opacity:.45}
+.mq{padding:18px 0}.mq span{font:600 15px 'Hanken Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);gap:44px;padding:0 22px}
+.mq span:nth-child(even){opacity:1}.mq span::after{width:5px;height:5px;border-radius:50%;-webkit-mask:none;mask:none;animation:none}
+.mq div{animation-duration:45s}
+/* type */
+.hd{font-weight:600}
+.h1{font-size:clamp(42px,6.6vw,92px);line-height:1.02;letter-spacing:-.04em}
+.h2{letter-spacing:-.035em}
+.lead{color:var(--mute)}
+.lab{font-size:12px;letter-spacing:.14em;margin-bottom:20px}
+/* shape and depth */
+.btn{border-radius:10px;min-height:46px;padding:0 22px;font-weight:600}
+.nl .btn{border-radius:8px}
+.mb,.mb[aria-expanded="true"]{border-radius:10px}
+.chip,.tab{border-radius:10px}
+.card,.res,.ok,.zd,.zp,.info p,.fo,.pcard,.fres,.find .fres{border-radius:var(--r)}
+.pcard{border-radius:18px}.fres{border-radius:18px}.zd{border-radius:18px;box-shadow:var(--sh)}
+.card,.fo,.info p,.pcard{box-shadow:none}
+.card:hover,.pcard:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:var(--sh)}
+.pcard.rv.in:hover{transform:translateY(-3px)}
+.pcard::after{display:none}
+.fo{min-height:64px}.fo[aria-checked="true"]{transform:none}
+.fo .ic,.big,.ic2{border-radius:10px}
+.zbtn,.ptag,.pill{border-radius:8px}
+.zbtn{min-height:40px}
+.pc-dk{border-radius:18px}.pgo{border-radius:12px;width:56px;height:56px}
+.nav{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.nav::after{height:2px}
+.sec{padding:104px 0}
+.rows{margin-top:44px}.row:hover{padding-inline:20px}
+.acc summary{font-weight:600}
+.band.dk::before{opacity:.18;animation:none}
+.ft{background:var(--card)}
+/* gentler reveals */
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.rv{transform:translateY(14px)}
+@media (max-width:820px){.fo{border-radius:10px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="w">
+<a class="logo hd" href="#home">metrova<b>.</b></a>
+<button class="mb" id="mb" aria-label="Menu" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<nav class="nl" id="nl"><a href="#home">Home</a><a href="#solutions">Solutions</a><a href="#products">Products</a><a href="#security">Security</a><a href="#about">About</a><a class="btn" href="#contact">Contact us</a></nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="pg" id="p-home">
+<div class="hero"><div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><div class="w">
+<h1 class="h1 hd"><span class="ln"><span>AI that does <span class="sf">real</span></span></span><span class="ln"><span style="animation-delay:.12s">work, built on</span></span><span class="ln"><span style="animation-delay:.24s"><span class="gt" style="display:inline">a secure cloud.</span></span></span></h1>
+<div class="hrow">
+<p class="lead fade" style="max-width:540px;animation-delay:.7s">Metrova is a specialist team building agentic AI, machine learning and cloud systems for organisations that need them to work in production, not just in a demo.</p>
+<div class="badge fade" style="animation-delay:.9s"><svg class="t" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#cp" textLength="486" lengthAdjust="spacing">AI · ML · CLOUD · SECURITY · AGENTS · </textPath></text></svg><a href="#solutions" aria-label="Explore solutions"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></div>
+</div>
+</div></div>
+<div class="mq" aria-hidden="true"><div><span>Agentic AI</span><span>Machine learning</span><span>Secure cloud</span><span>Zero trust</span><span>Automation</span><span>Data pipelines</span><span>Human in control</span><span>Agentic AI</span><span>Machine learning</span><span>Secure cloud</span><span>Zero trust</span><span>Automation</span><span>Data pipelines</span><span>Human in control</span></div></div>
+<div class="sec"><div class="w">
+<p class="lab">Find your starting point</p>
+<h2 class="h2 hd" style="max-width:720px">What are you trying to achieve?</h2>
+<div class="find"><div class="fopts" id="chips" role="radiogroup" aria-label="Your goal"></div><div class="fres" id="res" aria-live="polite"></div></div>
+
+</div></div>
+<div class="sec"><div class="w">
+<p class="lab">Capabilities</p><h2 class="h2 hd" style="max-width:720px">Five things, done properly.</h2>
+<div class="rows" id="rows"></div>
+</div></div>
+<div class="sec dk" id="zt-home"><div class="w">
+<div class="phead"><div><p class="lab">Our products</p><h2 class="h2 hd" style="max-width:640px">Agents you can name, install and trust.</h2></div><a class="btn" style="border-color:#f3f2ee;color:#f3f2ee" href="#products">All products</a></div>
+<a class="pcard pc-dk rv" href="#zorvyn"><div><span class="ptag">Social Media Agent</span><h3 class="hd pname">Zorvyn</h3><p>Plans, drafts and schedules your social content, and never publishes anything you haven’t approved.</p></div><span class="pgo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+</div></div>
+<div class="sec"><div class="w">
+<p class="lab">How we work</p><h2 class="h2 hd" style="max-width:720px">From first call to something running.</h2>
+<div class="stp" id="stp"></div><div class="steps" hidden>
+<div class="rv"><h3 class="hd">Discover</h3><p>A focused conversation to understand the problem, the data and what success looks like.</p></div>
+<div class="rv"><h3 class="hd">Prototype</h3><p>A working version within weeks, so you react to something real.</p></div>
+<div class="rv"><h3 class="hd">Harden</h3><p>Testing, security review and monitoring before real users arrive.</p></div>
+<div class="rv"><h3 class="hd">Hand over</h3><p>Documentation and training so your team owns what we build.</p></div>
+</div></div></div>
+<div class="sec"><div class="w acc"><p class="lab">FAQ</p><h2 class="h2 hd" style="max-width:720px;margin-bottom:36px">Common questions.</h2>
+<details name="hf" open><summary>How long does a project take?</summary><p>It depends on scope. We aim to put a working prototype in front of you within weeks, and give you a realistic estimate for the full build once discovery is complete.</p></details>
+<details name="hf"><summary>Can you work with our existing cloud and tools?</summary><p>Yes. We build on the platforms and systems your team already uses, and recommend changes only where they clearly help.</p></details>
+<details name="hf"><summary>How do you handle our data?</summary><p>We work with least-privilege access, encrypt data in transit and at rest, and agree in writing how data may be used. Sensitive data stays inside the boundaries you define.</p></details>
+<details name="hf"><summary>Do AI agents act without approval?</summary><p>Only where you decide they can. Sensitive actions require human approval, and every agent action is logged so it can be reviewed.</p></details>
+<details name="hf"><summary>Will we own what you build?</summary><p>That is the goal. We document and hand over what we build, and train your team so you can run it independently.</p></details>
+</div></div>
+<div class="dk band"><div class="w"><h2 class="h2 hd">Have a project in mind?</h2><p class="lead" style="margin:18px auto 32px;max-width:480px">Tell us what you’re working on and we’ll reply with a clear next step.</p><a class="btn" style="background:var(--acc);border-color:var(--acc);color:#fff" href="#contact">Start a conversation</a></div></div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="pg" id="p-solutions" hidden>
+<div class="hero"><div class="w"><p class="lab">Solutions</p><h1 class="h2 hd" style="font-size:clamp(38px,6vw,80px)">Practical AI and cloud engineering.</h1><p class="lead" style="margin-top:22px;max-width:620px">Select a capability to see what’s included and the kinds of projects we deliver.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+</div></div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="pg" id="p-products" hidden>
+<div class="hero"><div class="w"><p class="lab">Products</p><h1 class="h2 hd" style="font-size:clamp(38px,6vw,80px);max-width:900px">Named products, built on our agents.</h1><p class="lead" style="margin-top:22px;max-width:620px">Beyond custom projects, we ship products of our own. Each one does a single job well, with people in control.</p></div></div>
+<div class="sec"><div class="w">
+<div class="pgrid">
+<a class="pcard rv" href="#zorvyn"><div><span class="ptag">Social Media Agent</span><h3 class="hd pname">Zorvyn</h3><p>Learns your voice, plans your calendar, drafts posts and replies, and waits for your approval before anything goes live.</p><ul class="ls"><li>Brand voice memory</li><li>Approval before publishing</li><li>Full audit trail</li></ul></div>
+<div class="pfoot"><span class="btn bp">View product</span><span class="plink" data-ext="https://zorvyn.metrova.in">zorvyn.metrova.in <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+<a class="pcard psoon rv" href="#contact"><div><span class="ptag">Coming next</span><h3 class="hd pname">More soon</h3><p>We’re building more products. Tell us which job you’d like an agent to take on next.</p></div><div class="pfoot"><span class="btn bo">Suggest a product</span></div></a>
+</div></div></div>
+<div class="dk band"><div class="w"><h2 class="h2 hd">Need something built for you?</h2><p class="lead" style="margin:18px auto 32px;max-width:480px">Our team also builds custom agents, machine learning and cloud systems.</p><a class="btn" style="background:var(--acc);border-color:var(--acc);color:#fff" href="#contact">Start a conversation</a></div></div>
+</section>
+
+<!-- ZORVYN -->
+<section class="pg" id="p-zorvyn" hidden>
+<div class="hero"><div class="w zh">
+<div><a class="crumb" href="#products"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> All products</a><p class="lab">Product · Zorvyn</p><h1 class="h2 hd" style="font-size:clamp(38px,6vw,80px)">The social media agent that asks first.</h1><p class="lead" style="margin:22px 0 32px;max-width:560px">Zorvyn learns your voice, plans your calendar, drafts posts and replies, and waits for your approval before anything goes live.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn bp" href="https://zorvyn.metrova.in" target="_blank" rel="noopener">Open Zorvyn <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn bo" href="#contact">Book a demo</a></div></div>
+<div class="zd" id="zd" aria-label="Zorvyn approval demo">
+<div class="zbar"><i></i><i></i><i></i><span>Zorvyn · This week</span></div>
+<div class="zst"><span class="zdot"></span><span id="zt">Reading your brand voice…</span></div>
+<div class="zp"><div class="zm"><b>LinkedIn</b><small>Tue 9:30</small><span class="pill"></span></div><p>Three lessons from our first year of shipping agents to production. The boring ones mattered most.</p><button type="button" class="zbtn" data-ap aria-pressed="false"></button></div>
+<div class="zp"><div class="zm"><b>Instagram</b><small>Wed 12:00</small><span class="pill"></span></div><p>Behind the scenes: how our team reviews every agent action before it goes live.</p><button type="button" class="zbtn" data-ap aria-pressed="false"></button></div>
+<div class="zp"><div class="zm"><b>Reply · X</b><small>Thu 15:15</small><span class="pill"></span></div><p>Thanks for the feedback. The fix ships this Friday, and we’ll post the notes here.</p><button type="button" class="zbtn" data-ap aria-pressed="false"></button></div>
+<div class="zf"><span id="zc">0 of 3 approved</span><div class="zbr"><i id="zb"></i></div></div>
+</div>
+</div></div>
+<div class="sec"><div class="w"><p class="lab">How it works</p><h2 class="h2 hd" style="max-width:720px">From a blank calendar to a full week.</h2>
+<div class="steps">
+<div class="rv"><h3 class="hd">Learn</h3><p>Connect your channels and share past posts, so Zorvyn picks up your tone and topics.</p></div>
+<div class="rv"><h3 class="hd">Plan</h3><p>It proposes a content calendar around your goals, launches and the times your audience is active.</p></div>
+<div class="rv"><h3 class="hd">Approve</h3><p>Every draft lands in a queue. You approve, edit or reject, and nothing is published without your yes.</p></div>
+<div class="rv"><h3 class="hd">Publish and learn</h3><p>Approved posts go out on schedule, and results feed back into the next week’s plan.</p></div>
+</div></div></div>
+<div class="sec"><div class="w"><p class="lab">What it does</p><h2 class="h2 hd" style="max-width:720px">One agent, the whole content loop.</h2>
+<div class="g4">
+<div class="card rv" data-ic="chat"><h3 class="hd">Brand voice memory</h3><p>Keeps your tone, vocabulary and do-not-say list consistent across every post.</p></div>
+<div class="card rv" data-ic="clock"><h3 class="hd">Content calendar</h3><p>Plans and schedules a week or a month ahead, and rebalances when plans change.</p></div>
+<div class="card rv" data-ic="user"><h3 class="hd">Approval workflow</h3><p>Single or multi-step sign-off, so the right people see the right posts first.</p></div>
+<div class="card rv" data-ic="mail"><h3 class="hd">Replies and inbox</h3><p>Drafts replies to comments and messages, and flags anything sensitive for a person.</p></div>
+<div class="card rv" data-ic="pulse"><h3 class="hd">Performance insights</h3><p>Shows what worked and why, in plain language you can act on.</p></div>
+<div class="card rv" data-ic="lock"><h3 class="hd">Audit trail</h3><p>Every draft, edit, approval and publish is logged and can be reviewed later.</p></div>
+</div></div></div>
+<div class="sec"><div class="w acc"><p class="lab">Control</p><h2 class="h2 hd" style="max-width:720px;margin-bottom:36px">You decide how much it can do.</h2>
+<details name="z" open><summary>Approval before publishing</summary><p>Posts and replies stay in a queue until someone on your team approves them. You can set different rules for different channels.</p></details>
+<details name="z"><summary>Scoped access to your accounts</summary><p>Zorvyn is given only the permissions it needs for the channels you connect, and you can disconnect any of them at any time.</p></details>
+<details name="z"><summary>Topics it won’t touch</summary><p>Define subjects, phrases and situations that always go to a person instead, such as complaints, legal questions or breaking news.</p></details>
+<details name="z"><summary>Full activity log</summary><p>See what the agent drafted, who approved it and when it was published, all in one place.</p></details>
+</div></div>
+<div class="dk band"><div class="w"><h2 class="h2 hd">See Zorvyn in action.</h2><p class="lead" style="margin:18px auto 32px;max-width:480px">Try it yourself, or talk to us about a walkthrough for your team.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" style="background:var(--acc);border-color:var(--acc);color:#fff" href="https://zorvyn.metrova.in" target="_blank" rel="noopener">Open Zorvyn <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn" style="border-color:#f3f2ee;color:#f3f2ee" href="#contact">Book a demo</a></div></div></div>
+</section>
+
+<!-- SECURITY -->
+<section class="pg" id="p-security" hidden>
+<div class="hero"><div class="w"><p class="lab">Cloud security</p><h1 class="h2 hd" style="font-size:clamp(38px,6vw,80px);max-width:900px">Security from the first day, not the last.</h1><p class="lead" style="margin-top:22px;max-width:620px">Every system we build is designed so that people and AI agents can only reach what they genuinely need.</p></div></div>
+<div class="sec"><div class="w acc">
+<details name="s" open><summary>Identity and access</summary><p>Least-privilege roles for people, services and agents, strong authentication, and regular access reviews so permissions never quietly accumulate.</p></details>
+<details name="s"><summary>Data protection</summary><p>Encryption in transit and at rest, managed keys, and clear data boundaries so sensitive information stays where it belongs.</p></details>
+<details name="s"><summary>Network and infrastructure</summary><p>Segmented networks, hardened configurations defined as code, and automated checks that catch misconfiguration before it reaches production.</p></details>
+<details name="s"><summary>Monitoring and response</summary><p>Centralised logging, alerting on meaningful signals, and documented runbooks so your team knows what to do when something looks wrong.</p></details>
+<details name="s"><summary>Safe AI and agent governance</summary><p>Approval steps for sensitive agent actions, complete audit trails, evaluation before release, and policies for how models may use your data.</p></details>
+</div></div>
+<div class="dk band"><div class="w"><h2 class="h2 hd">Want a security review?</h2><p class="lead" style="margin:18px auto 32px;max-width:480px">We can assess your current cloud and AI setup and give you a prioritised list of fixes.</p><a class="btn" style="background:var(--acc);border-color:var(--acc);color:#fff" href="#contact">Request a review</a></div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="pg" id="p-about" hidden>
+<div class="hero"><div class="w"><p class="lab">About Metrova</p><h1 class="h2 hd" style="font-size:clamp(38px,6vw,80px);max-width:960px">We build AI that organisations can understand, run and trust.</h1><p class="lead" style="margin-top:22px;max-width:700px">Metrova was founded to close the gap between impressive AI demos and dependable production systems. We combine machine learning, agentic AI and cloud security under one roof so you don’t have to coordinate three vendors.</p></div></div>
+<div class="sec"><div class="w"><p class="lab">What we believe</p><h2 class="h2 hd">Our principles.</h2>
+<div class="g4">
+<div class="card rv"><h3 class="hd">Plain language</h3><p>Clear scope, honest timelines and no jargon.</p></div>
+<div class="card rv"><h3 class="hd">People in control</h3><p>Every agent has limits, logs and an off switch.</p></div>
+<div class="card rv"><h3 class="hd">Secure by default</h3><p>Least privilege and encryption from day one.</p></div>
+<div class="card rv"><h3 class="hd">Built to last</h3><p>Documented, observable systems your team can own.</p></div>
+</div></div></div>
+<div class="sec"><div class="w"><p class="lab">Team</p><h2 class="h2 hd">The people behind Metrova.</h2>
+<div class="g4">
+<div class="card rv"><div class="av">AB</div><h3 class="hd">[Founder name]</h3><p>[Role], leads strategy and delivery.</p></div>
+<div class="card rv"><div class="av">CD</div><h3 class="hd">[Name]</h3><p>[Role], leads AI and machine learning.</p></div>
+<div class="card rv"><div class="av">EF</div><h3 class="hd">[Name]</h3><p>[Role], leads cloud and security.</p></div>
+</div></div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="pg" id="p-contact" hidden>
+<div class="hero"><div class="w"><div class="two">
+<div><p class="lab">Contact</p><h1 class="h2 hd" style="font-size:clamp(38px,5.4vw,72px)">Tell us about your project.</h1><p class="lead" style="margin:20px 0 36px">Share a few details and we’ll respond with a clear next step.</p>
+<form id="f" novalidate>
+<label>Name<input id="n" autocomplete="name"><span class="err" id="en"></span></label>
+<label>Work email<input id="e" type="email" autocomplete="email"><span class="err" id="ee"></span></label>
+<label>Company<input id="c" autocomplete="organization"></label>
+<label>I’m interested in<select id="i"><option>AI solutions</option><option>Agentic AI</option><option>Machine learning</option><option>Cloud</option><option>Cloud security</option><option>Something else</option></select></label>
+<label>Timeline<select id="tl"><option>Just exploring</option><option>Within 1 month</option><option>1–3 months</option><option>3+ months</option></select></label>
+<label>Message<textarea id="m" maxlength="600"></textarea><span class="cnt" id="cnt">0 / 600</span><span class="err" id="em"></span></label>
+<div><button class="btn bp" type="submit">Send enquiry</button></div>
+<div class="ok" id="ok" hidden role="status"></div>
+</form></div>
+<div class="info" style="padding-top:8px"><p><b>Email</b>hello@yourdomain.com</p><p><b>Location</b>[Your city, country]</p><p><b>Response time</b>We reply within [1–2] working days.</p><p><b>Prefer a call?</b>Mention it in your message and we’ll arrange a time.</p></div>
+</div></div></div>
+</section>
+</main>
+
+<footer class="ft"><div class="w">
+<div class="fg">
+<div><a class="fl hd" href="#home">metrova<b style="color:var(--acc)">.</b></a><p>Agentic AI, machine learning and secure cloud engineering for organisations that need AI to work in production.</p><p>hello@yourdomain.com<br>[Your city, country]</p>
+<div class="so"><a href="https://www.linkedin.com/" aria-label="Metrova on LinkedIn" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4v11H4zM6 4a2 2 0 110 4 2 2 0 010-4zM10 9h4v1.6c.6-1 1.8-1.8 3.4-1.8 3 0 3.6 2 3.6 4.6V20h-4v-5.6c0-1.3 0-2.9-1.8-2.9S14 12.8 14 14.3V20h-4z"/></svg></a><a href="mailto:hello@yourdomain.com" aria-label="Email Metrova"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a></div></div>
+<div><h4>Solutions</h4><ul><li><a href="#solutions" data-sol="ai">AI solutions</a></li><li><a href="#solutions" data-sol="agents">Agentic AI</a></li><li><a href="#solutions" data-sol="ml">Machine learning</a></li><li><a href="#solutions" data-sol="cloud">Cloud</a></li><li><a href="#solutions" data-sol="sec">Cloud security</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="#home">Home</a></li><li><a href="#products">Products</a></li><li><a href="#about">About</a></li><li><a href="#security">Security</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div><h4>Stay in touch</h4><p>Occasional notes on AI, cloud and security. No spam.</p><form class="nf" id="nf" novalidate><input id="ne" type="email" placeholder="Work email" aria-label="Work email" autocomplete="email"><button class="btn bp" type="submit">Subscribe</button></form><div class="fm" id="fm" role="status"></div></div>
+</div>
+<div class="fbot"><span>© 2026 Metrova. All rights reserved.</span><span>AI · Machine learning · Cloud · Security</span></div>
+</div></footer>
+<button class="top" id="top" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="tr" cx="24" cy="24" r="21"/><circle class="tp" id="tp" cx="24" cy="24" r="21"/></svg><span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></span></button>
+
+<div class="wipe" id="wipe"></div>
+<script>
+var PAGES=['home','solutions','products','zorvyn','security','about','contact'];
+var S={
+ai:{t:'AI solutions',n:'AI solutions',d:'We identify where AI will genuinely save your team time, then design, build and integrate it into the systems you already use.',g:['A prioritised map of high-value AI opportunities','Working prototypes tested on your real data','Integration with your existing tools and workflows','Clear success measures agreed before we build'],p:['Document and email triage','Internal knowledge assistants','Customer support drafting','Reporting and data summarisation']},
+agents:{t:'Agentic AI',n:'Agentic AI',d:'Agents take a goal, plan the steps, use your tools and report back. We build them with clear boundaries and human approval where it matters.',g:['Defined permissions for every tool an agent can use','Approval steps for sensitive actions','Full activity logs you can audit','Evaluation suites that catch regressions before release'],p:['Invoice and procurement workflows','Research and due-diligence assistants','IT and security operations helpers','Sales and onboarding coordination']},
+ml:{t:'Machine learning',n:'Machine learning',d:'From data pipelines to deployed models, we apply disciplined engineering so your machine learning stays accurate after launch.',g:['Data audit and feature pipelines','Models evaluated against baselines you can understand','Deployment with versioning and rollback','Monitoring for drift and performance'],p:['Forecasting and demand planning','Classification and anomaly detection','Recommendation and ranking','Document extraction and vision']},
+cloud:{t:'Cloud',n:'Cloud',d:'We design and run cloud infrastructure that is reliable, scalable and transparent about cost.',g:['Architecture review and migration plan','Infrastructure as code for repeatable environments','Autoscaling and cost controls','Runbooks and handover for your team'],p:['Cloud migration','AI and data platforms','CI/CD pipelines','Cost optimisation']},
+sec:{t:'Cloud security',n:'Cloud security',d:'Security is designed into every environment we deliver and reviewed continuously, not bolted on at the end.',g:['Identity and access architecture','Encryption and key management','Threat detection and alerting','Policies for safe AI and agent use'],p:['Cloud security assessment','Zero-trust access design','Secure AI deployment review','Compliance readiness support']}
+};
+var K=['ai','agents','ml','cloud','sec'];
+var IC={
+lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+user:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',
+net:'<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/>',
+pulse:'<path d="M22 12h-2.5a2 2 0 0 0-1.9 1.5l-2.4 8.4a.25.25 0 0 1-.5 0L9.2 2.2a.25.25 0 0 0-.5 0l-2.4 8.4A2 2 0 0 1 4.5 12H2"/>',
+bot:'<rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/>',
+chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+power:'<path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0"/>',
+layers:'<path d="m12 2 10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+agents:'<rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+ml:'<path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+sec:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+ai:'<path d="M9.9 15.5A2 2 0 0 0 8.5 14.1l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6A2 2 0 0 0 9.9 8.5l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z"/><path d="M20 3v4M22 5h-4"/>'};
+function icon(k){return '<i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+IC[k]+'</svg></i>'}
+var $=function(i){return document.getElementById(i)};
+var cur='ai';
+
+function renderTabs(){
+  $('tabs').innerHTML=K.map(function(k){return '<button class="tab" role="tab" aria-selected="'+(k===cur)+'" data-k="'+k+'">'+icon(k)+S[k].n+'</button>'}).join('');
+  var s=S[cur];
+  $('panel').innerHTML='<div><span class="big">'+icon(cur).replace(/<\/?i[^>]*>/g,'')+'</span><h3 class="hd">'+s.t+'</h3><p class="lead" style="margin-bottom:28px">'+s.d+'</p><a class="btn bp" href="#contact">Discuss this</a></div>'+
+  '<div><p class="ph">What you get</p><ul class="ls">'+s.g.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p class="ph">Typical projects</p><ul class="ls">'+s.p.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';
+}
+function openSol(k){cur=k;renderTabs();location.hash='solutions'}
+
+$('rows').innerHTML=K.map(function(k,i){return '<div class="row" tabindex="0" role="link" data-k="'+k+'"><small>0'+(i+1)+'</small><h3 class="hd">'+S[k].n+'</h3><p>'+S[k].d+'</p><span class="ra" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>'}).join('');
+$('rows').addEventListener('click',function(e){var r=e.target.closest('.row');if(r)openSol(r.dataset.k)});
+$('rows').addEventListener('keydown',function(e){var r=e.target.closest('.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSol(r.dataset.k)}});
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b){cur=b.dataset.k;renderTabs();$('panel').style.animation='none';void $('panel').offsetWidth;$('panel').style.animation='in .5s cubic-bezier(.2,.8,.2,1)'}});
+
+$('chips').addEventListener('click',function(e){
+  var b=e.target.closest('.chip');if(!b)return;
+  [].forEach.call($('chips').children,function(c){c.setAttribute('aria-pressed',c===b)});
+  var k=b.dataset.k;
+  $('res').innerHTML='<div><h3 class="hd">Start with '+S[k].n+'</h3><p>'+S[k].d+'</p></div><button class="btn bp" data-go="'+k+'">See details</button>';
+});
+$('res').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)openSol(b.dataset.go)});
+
+function show(){
+  var h=location.hash.slice(1);if(PAGES.indexOf(h)<0)h='home';
+  PAGES.forEach(function(p){$('p-'+p).hidden=(p!==h)});
+  [].forEach.call(document.querySelectorAll('.nl a'),function(a){if(a.getAttribute('href')==='#'+(h==='zorvyn'?'products':h)&&!a.classList.contains('btn'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo({top:0,behavior:"instant"});
+  $('nl').classList.remove('open');$('mb').setAttribute('aria-expanded','false');
+  observe();
+}
+window.addEventListener('hashchange',show);
+
+$('mb').addEventListener('click',function(){var o=$('nl').classList.toggle('open');$('mb').setAttribute('aria-expanded',o)});
+
+var io=null;
+function observe(){
+  var els=document.querySelectorAll('.pg:not([hidden]) .rv:not(.in),.pg:not([hidden]) .sr:not(.in)');
+  if(!('IntersectionObserver' in window)){[].forEach.call(els,function(e){e.classList.add('in')});return}
+  if(!io)io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+  [].forEach.call(els,function(e){io.observe(e)});
+}
+
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=$('n').value.trim(),em=$('e').value.trim(),m=$('m').value.trim(),bad=false;
+  $('en').textContent=n?'':'Please enter your name.';
+  $('ee').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)?'':'Please enter a valid email address.';
+  $('em').textContent=m.length>9?'':'Please tell us a little about your project.';
+  [['en','n'],['ee','e'],['em','m']].forEach(function(a){var f=$(a[1]);f.classList.remove('shake');if($(a[0]).textContent){void f.offsetWidth;f.classList.add('shake')}});
+  if($('en').textContent||$('ee').textContent||$('em').textContent)return;
+  var body='Name: '+n+'\nEmail: '+em+'\nCompany: '+$('c').value+'\nInterest: '+$('i').value+'\nTimeline: '+$('tl').value+'\n\n'+m;
+  var url='mailto:hello@yourdomain.com?subject='+encodeURIComponent('Enquiry from '+n)+'&body='+encodeURIComponent(body);
+  $('ok').hidden=false;
+  $('ok').innerHTML='<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg><div><b>Thank you, '+n.replace(/</g,'&lt;')+'.</b> Your email app should now open with your message ready to send. If it doesn’t, write to us directly at hello@yourdomain.com.</div>';
+  window.location.href=url;
+});
+
+var F={ai:'A short discovery session to map where AI can help most, ending in a ranked shortlist.',agents:'Pick one workflow, map every step and decide where a person approves.',ml:'A data audit: what you have, its quality and whether it can answer your question.',cloud:'An architecture and cost review of your current setup, followed by a plan.',sec:'A security assessment of access, data and configuration, with prioritised fixes.'};
+var FO=[['agents','Automate repetitive work'],['ml','Predict outcomes from data'],['cloud','Move to or run in the cloud'],['sec','Secure what we have'],['ai','Not sure yet']];
+$('chips').innerHTML=FO.map(function(o){return '<button class="fo" role="radio" aria-checked="false" tabindex="-1" data-k="'+o[0]+'">'+icon(o[0])+'<span>'+o[1]+'<small>'+S[o[0]].n+'</small></span></button>'}).join('');
+function pick(k,focus,anim){
+  [].forEach.call($('chips').children,function(c){var on=c.dataset.k===k;c.setAttribute('aria-checked',on);c.tabIndex=on?0:-1;if(on&&focus)c.focus()});
+  var s=S[k];
+  $('res').className='fres'+(anim?' sw':'');
+  $('res').innerHTML='<span class="tg">Recommended for you</span><h3 class="hd">'+s.n+'</h3><p>'+s.d+'</p><div class="fs"><small>Your first step</small>'+F[k]+'</div><div class="fs"><small>What you get</small><ul>'+s.g.slice(0,3).map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div class="fb"><button class="btn p" data-talk="'+k+'">Talk to us about this</button><button class="btn o" data-go="'+k+'">See details</button></div>';
+}
+$('chips').addEventListener('click',function(e){var b=e.target.closest('.fo');if(b){pick(b.dataset.k,false,true);var c=$('chips');if(c.scrollWidth>c.clientWidth)c.scrollTo({left:b.offsetLeft-(c.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}});
+$('chips').addEventListener('keydown',function(e){
+  var ks=FO.map(function(o){return o[0]}),i=ks.indexOf(document.activeElement.dataset.k),d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
+  if(d&&i>-1){e.preventDefault();pick(ks[(i+d+ks.length)%ks.length],true,true)}
+});
+$('res').addEventListener('click',function(e){var b=e.target.closest('[data-talk]');if(b){$('i').value=S[b.dataset.talk].n;location.hash='contact'}});
+pick('agents',false,false);
+var ST=[
+{n:'Discover',d:'We start with conversations, not code. We learn your goals, your data and your constraints.',w:['A scoped problem statement','A review of your data and systems','Success measures agreed up front'],p:['A sponsor and a domain expert from your team','Our lead engineer']},
+{n:'Prototype',d:'A working version, built quickly on real data, so you can react to something tangible.',w:['A functioning prototype','Early evaluation results','A clear recommendation on what to build next'],p:['Your day-to-day users for feedback','Our engineers and designers']},
+{n:'Harden',d:'We make it production-ready: tested, secured, monitored and documented.',w:['Security and privacy review','Automated tests and evaluation suites','Monitoring and alerting in place'],p:['Your security and IT contacts','Our security and cloud engineers']},
+{n:'Hand over',d:'We deploy, document and train your team so you can run it with confidence.',w:['Documentation and runbooks','Team training sessions','Optional ongoing support'],p:['Your operations team','Our delivery lead']}
+];
+var si=0,man=false,tm=null,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(i){
+  si=i;var s=ST[i];
+  $('stp').className='stp'+(man||reduce?' man':'');
+  $('stp').innerHTML='<div class="sb" role="tablist">'+ST.map(function(x,j){return '<button class="sbt'+(j<i?' dn':'')+'" role="tab" aria-selected="'+(j===i)+'" data-s="'+j+'">Step 0'+(j+1)+'<b>'+x.n+'</b><i></i></button>'}).join('')+'</div>'+
+  '<div class="sp"><div><h3 class="hd">'+s.n+'</h3><p>'+s.d+'</p></div><div><small>What you get</small><ul>'+s.w.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div><small>Who is involved</small><ul>'+s.p.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div></div>';
+}
+$('stp').addEventListener('click',function(e){var b=e.target.closest('.sbt');if(b){man=true;clearInterval(tm);step(+b.dataset.s)}});
+step(0);
+if(!reduce)tm=setInterval(function(){if(!$('p-home').hidden&&!man)step((si+1)%ST.length)},6000);
+$('m').addEventListener('input',function(){$('cnt').textContent=$('m').value.length+' / 600'});
+var CIR=2*Math.PI*21;$('tp').style.strokeDasharray=CIR;
+function sc(){var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;$('tp').style.strokeDashoffset=CIR*(1-(h>0?y/h:0));$('top').classList.toggle('on',y>400);document.querySelector('.nav').classList.toggle('sc',y>8)}
+window.addEventListener('scroll',sc,{passive:true});
+$('top').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+sc();
+$('nf').addEventListener('submit',function(e){
+  e.preventDefault();var v=$('ne').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('fm').textContent='Please enter a valid email address.';return}
+  $('fm').textContent='Thank you. Your email app should open to confirm.';
+  window.location.href='mailto:hello@yourdomain.com?subject='+encodeURIComponent('Subscribe')+'&body='+encodeURIComponent('Please add me to updates: '+v);
+});
+document.querySelector('.ft').addEventListener('click',function(e){var a=e.target.closest('[data-sol]');if(a){e.preventDefault();openSol(a.dataset.sol);window.scrollTo({top:0,behavior:"instant"})}});
+(function(){
+  function svg(k,c){return '<i class="'+c+'" aria-hidden="true"><svg viewBox="0 0 24 24">'+IC[k]+'</svg></i>'}
+  var q=function(x){return document.querySelectorAll(x)};
+  [].forEach.call(q('.pg:not(#p-home) .hero'),function(h){h.insertAdjacentHTML('afterbegin','<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>')});
+  $('p-security').querySelector('.hero').insertAdjacentHTML('afterbegin','<div class="shield" aria-hidden="true"><i></i><i></i><i></i><svg viewBox="0 0 24 24">'+IC.sec+'</svg></div>');
+  [].forEach.call(q('#p-solutions h1,#p-products h1,#p-zorvyn h1,#p-security h1,#p-about h1,#p-contact h1'),function(h){h.innerHTML=h.textContent.split(' ').map(function(w,i,a){return '<span class="wd'+(i==a.length-1?' sf':'')+'" style="--i:'+i+'">'+w+'</span>'}).join(' ')});
+  var si=['user','lock','net','pulse','bot'];
+  [].forEach.call(q('#p-security summary'),function(e,i){e.insertAdjacentHTML('afterbegin',svg(si[i],'ic2'))});
+  var ai=['chat','power','lock','layers'];
+  [].forEach.call($('p-about').querySelectorAll('.sec')[0].querySelectorAll('.card'),function(c,i){c.insertAdjacentHTML('afterbegin',svg(ai[i],'big'))});
+  var ci=['mail','pin','clock','phone'];
+  [].forEach.call(q('.info p'),function(p,i){p.innerHTML=svg(ci[i],'ic2')+'<span>'+p.innerHTML+'</span>'});
+  var w=$('wipe');window.addEventListener('hashchange',function(){w.classList.remove('go');void w.offsetWidth;w.classList.add('go')});
+})();
+(function(){
+  var rd=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sel='.sec .lab,.sec .h2,.rows .row,.acc details,.band .w>*,.pg:not(#p-home) .hero .w>.lab,.pg:not(#p-home) .hero .w>h1,.pg:not(#p-home) .hero .w>.lead,.info p';
+  [].forEach.call(document.querySelectorAll(sel),function(e){var i=[].indexOf.call(e.parentNode.children,e);e.classList.add('sr');e.style.setProperty('--d',Math.min(i,6)*.08+'s')});
+  [].forEach.call(document.querySelectorAll('.rv'),function(e){e.style.transitionDelay=([].indexOf.call(e.parentNode.children,e)%4)*.1+'s'});
+  if(rd)return;
+  var R=document.documentElement,t=false;
+  
+  if(!matchMedia('(hover:hover)').matches)return;
+  document.addEventListener('mousemove',function(e){
+    R.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));R.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3));
+    var b=e.target.closest&&e.target.closest('.btn,.badge a');
+    if(b){var r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.25)+'px '+((e.clientY-r.top-r.height/2)*.35)+'px'}
+    var c=e.target.closest&&e.target.closest('.card');
+    if(c){var q=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-q.left)+'px');c.style.setProperty('--y',(e.clientY-q.top)+'px')}
+  });
+  document.addEventListener('mouseout',function(e){var b=e.target.closest&&e.target.closest('.btn,.badge a');if(b)b.style.translate=''});
+})();
+(function(){var m=$('mb'),n=$('nl');function close(){n.classList.remove('open');m.setAttribute('aria-expanded','false')}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){close();m.focus()}});
+document.addEventListener('click',function(e){if(n.classList.contains('open')&&!e.target.closest('.nav'))close()});
+n.addEventListener('click',function(e){if(e.target.closest('a'))close()});})();
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  [].forEach.call(document.querySelectorAll('.sec .h2'),function(h){
+    if(h.children.length)return;h.classList.add('scrub');
+    h.innerHTML=h.textContent.split(' ').map(function(w,i,a){return '<span class="sw'+(i==a.length-1?' sf':'')+'">'+w+'</span>'}).join(' ');
+  });
+  [].forEach.call(document.querySelectorAll('.band .h2'),function(h){var t=h.textContent.split(' ');h.innerHTML=t.slice(0,-1).join(' ')+' <span class="sf">'+t[t.length-1]+'</span>'});
+  var R=document.documentElement,nav=document.querySelector('.nav'),cur=window.scrollY,last=cur,v=0,run=false,ly=cur;
+  function frame(){
+    var y=window.scrollY,vh=window.innerHeight,H=document.documentElement.scrollHeight-vh;
+    cur+=(y-cur)*.12;
+    v+=((y-last)-v)*.12;last=y;
+    R.style.setProperty('--sy',cur.toFixed(1));
+    R.style.setProperty('--v',Math.max(-40,Math.min(40,v)).toFixed(2));
+    R.style.setProperty('--p',(H>0?y/H:0).toFixed(4));
+    if(y>240&&y>ly+4&&!$('nl').classList.contains('open'))nav.classList.add('hide');
+    else if(y<ly-4||y<240)nav.classList.remove('hide');
+    ly=y;
+    [].forEach.call(document.querySelectorAll('.pg:not([hidden]) .scrub'),function(h){
+      var r=h.getBoundingClientRect(),p=Math.max(0,Math.min(1,(vh*.92-r.top)/(vh*.45))),w=h.children,n=w.length;
+      for(var i=0;i<n;i++)w[i].style.setProperty('--o',(.14+.86*Math.max(0,Math.min(1,p*(n+1)-i-.5))).toFixed(2));
+    });
+    var b=document.querySelector('.pg:not([hidden]) .band');
+    if(b){var q=b.getBoundingClientRect();R.style.setProperty('--bs',Math.max(0,Math.min(1,(vh-q.top)/(vh+q.height))).toFixed(3))}
+    if(Math.abs(y-cur)>.2||Math.abs(v)>.2)requestAnimationFrame(frame);else run=false;
+  }
+  function kick(){if(!run){run=true;requestAnimationFrame(frame)}}
+  window.addEventListener('scroll',kick,{passive:true});window.addEventListener('resize',kick);window.addEventListener('hashchange',function(){setTimeout(kick,50)});
+  kick();
+})();
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var fine=false;
+  // ripple
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.btn');if(!b)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),i=document.createElement('span');i.className='rp';i.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';b.appendChild(i);setTimeout(function(){i.remove()},700)});
+  // label decode
+  var A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function scr(el){var t=el.textContent,n=0;(function f(){var k=Math.floor(++n/2);el.textContent=t.slice(0,k)+t.slice(k).replace(/[^ ]/g,function(){return A[Math.random()*26|0]});if(k<t.length)setTimeout(f,26);else el.textContent=t})()}
+  // network canvas
+  var hero=document.querySelector('#p-home .hero');hero.insertAdjacentHTML('afterbegin','<canvas class="net" aria-hidden="true"></canvas>');
+  var c=hero.querySelector('.net'),g=c.getContext('2d'),W=0,H=0,P=[],m={x:-999,y:-999},on=false,dpr=Math.min(window.devicePixelRatio||1,2);
+  function size(){var r=hero.getBoundingClientRect();W=r.width;H=r.height;if(!W)return;c.width=W*dpr;c.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);var n=Math.min(70,Math.round(W*H/15000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
+  function tick(){
+    if(!on)return;
+    var col=getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#c93a06';
+    g.clearRect(0,0,W,H);g.strokeStyle=col;g.fillStyle=col;
+    for(var i=0;i<P.length;i++){var a=P[i],dx=m.x-a.x,dy=m.y-a.y,d=Math.hypot(dx,dy);
+      if(d<200&&d>1){a.vx+=dx/d*.012;a.vy+=dy/d*.012}
+      a.vx*=.99;a.vy*=.99;var sp=Math.hypot(a.vx,a.vy);if(sp<.12){a.vx+=(Math.random()-.5)*.02;a.vy+=(Math.random()-.5)*.02}
+      a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+      for(var j=i+1;j<P.length;j++){var b=P[j],l=Math.hypot(a.x-b.x,a.y-b.y);if(l<130){g.globalAlpha=(1-l/130)*.3;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+      if(d<190){g.globalAlpha=(1-d/190)*.6;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(m.x,m.y);g.stroke()}
+      g.globalAlpha=.55;g.beginPath();g.arc(a.x,a.y,2.2,0,6.283);g.fill()}
+    requestAnimationFrame(tick)}
+  size();window.addEventListener('resize',size);
+  new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on){if(!W)size();tick()}}).observe(hero);
+  if(!fine)return;
+  // cursor spring, tilt
+  var cu=document.createElement('div');cu.className='cur';document.body.appendChild(cu);
+  var tx=0,ty=0,x=0,y=0,vx=0,vy=0,sc=1,ts=1,run=false;
+  function loop(){vx=(vx+(tx-x)*.16)*.74;vy=(vy+(ty-y)*.16)*.74;x+=vx;y+=vy;sc+=(ts-sc)*.16;
+    cu.style.transform='translate3d('+(x-18)+'px,'+(y-18)+'px,0) scale('+sc.toFixed(3)+')';
+    if(Math.abs(tx-x)>.1||Math.abs(ty-y)>.1||Math.abs(ts-sc)>.01)requestAnimationFrame(loop);else run=false}
+  document.addEventListener('mousemove',function(e){
+    tx=e.clientX;ty=e.clientY;cu.style.opacity=1;
+    var h=e.target.closest&&e.target.closest('a,button,.row,.card,.fo,summary,.tab,.sbt'),t=e.target.closest&&e.target.closest('input,select,textarea');
+    ts=t?.6:(h?1.9:1);cu.classList.toggle('big',!!h);cu.classList.toggle('txt',!!t);
+    if(!run){run=true;requestAnimationFrame(loop)}
+    var r=hero.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top;
+    var cd=e.target.closest&&e.target.closest('.card');
+    if(cd){var q=cd.getBoundingClientRect(),px=(e.clientX-q.left)/q.width-.5,py=(e.clientY-q.top)/q.height-.5,mg=Math.hypot(px,py)||.001;cd.style.transitionDelay='0s';cd.style.rotate=(-py/mg)+' '+(px/mg)+' 0 '+(mg*16).toFixed(2)+'deg';cd.style.scale='1.03'}
+  });
+  document.addEventListener('mouseout',function(e){var cd=e.target.closest&&e.target.closest('.card');if(cd){cd.style.rotate='';cd.style.scale=''}if(!e.relatedTarget)cu.style.opacity=0;m.x=m.y=-999});
+})();
+(function(){
+  [].forEach.call(document.querySelectorAll('#p-zorvyn [data-ic]'),function(c){c.insertAdjacentHTML('afterbegin','<span class="big" aria-hidden="true"><svg viewBox="0 0 24 24">'+IC[c.dataset.ic]+'</svg></span>')});
+  var d=$('zd'),tx=$('zt'),st=['Reading your brand voice…','Drafting this week’s posts…','Waiting for your approval'],i=0;
+  setInterval(function(){i=(i+1)%st.length;tx.style.animation='none';void tx.offsetWidth;tx.style.animation='';tx.textContent=st[i]},2600);
+  d.addEventListener('click',function(e){var b=e.target.closest('[data-ap]');if(!b)return;var p=b.closest('.zp'),o=p.classList.toggle('ok2');b.setAttribute('aria-pressed',o);var n=d.querySelectorAll('.zp.ok2').length;$('zc').textContent=n+' of 3 approved';$('zb').style.width=(n/3*100)+'%'});
+})();
+(function(){document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-ext]');if(x){e.preventDefault();e.stopPropagation();window.open(x.dataset.ext,'_blank','noopener')}},true)})();
+renderTabs();show();
+</script>
+</body>
+</html>
