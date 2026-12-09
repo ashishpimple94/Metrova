@@ -1,7 +1,7 @@
 (() => {
 var PAGES=['home','solutions','products','zorvyn','security','about','contact'];
 var S={
-ai:{t:'AI solutions',n:'AI solutions',d:'We identify where AI will genuinely save your team time, then design, build and integrate it into the systems you already use.',g:['A prioritised map of high-value AI opportunities','Working prototypes tested on your real data','Integration with your existing tools and workflows','Clear success measures agreed before we build'],p:['Document and email triage','Internal knowledge assistants','Customer support drafting','Reporting and data summarisation']},
+ai:{t:'AI solutions',n:'AI solutions',d:'We find where AI can save your team time, test a prototype with your data, and integrate the solution into the tools your team already uses.',g:['A ranked shortlist of opportunities based on effort and expected impact','A working prototype tested with your data','Integration with your existing tools and workflows','Success metrics agreed before development'],p:['Route incoming documents and emails','Answer questions using internal knowledge','Draft customer support replies for review','Summarise data for recurring reports']},
 agents:{t:'Agentic AI',n:'Agentic AI',d:'Agents take a goal, plan the steps, use your tools and report back. We build them with clear boundaries and human approval where it matters.',g:['Defined permissions for every tool an agent can use','Approval steps for sensitive actions','Full activity logs you can audit','Evaluation suites that catch regressions before release'],p:['Invoice and procurement workflows','Research and due-diligence assistants','IT and security operations helpers','Sales and onboarding coordination']},
 ml:{t:'Machine learning',n:'Machine learning',d:'From data pipelines to deployed models, we apply disciplined engineering so your machine learning stays accurate after launch.',g:['Data audit and feature pipelines','Models evaluated against baselines you can understand','Deployment with versioning and rollback','Monitoring for drift and performance'],p:['Forecasting and demand planning','Classification and anomaly detection','Recommendation and ranking','Document extraction and vision']},
 cloud:{t:'Cloud',n:'Cloud',d:'We design and run cloud infrastructure that is reliable, scalable and transparent about cost.',g:['Architecture review and migration plan','Infrastructure as code for repeatable environments','Autoscaling and cost controls','Runbooks and handover for your team'],p:['Cloud migration','AI and data platforms','CI/CD pipelines','Cost optimisation']},
@@ -30,18 +30,67 @@ function icon(k){return '<i class="ic" aria-hidden="true"><svg viewBox="0 0 24 2
 var $=function(i){return document.getElementById(i)};
 var cur='ai';
 
+const solutionTabs = $('tabs');
+const solutionPanel = $('panel');
+solutionTabs.innerHTML = K.map(key => `<button class="tab" id="solution-tab-${key}" type="button" role="tab" aria-controls="panel" data-k="${key}">${icon(key)}${S[key].n}</button>`).join('');
+
 function renderTabs(){
-  $('tabs').innerHTML=K.map(function(k){return '<button class="tab" role="tab" aria-selected="'+(k===cur)+'" data-k="'+k+'">'+icon(k)+S[k].n+'</button>'}).join('');
-  var s=S[cur];
-  $('panel').innerHTML='<div><span class="big">'+icon(cur).replace(/<\/?i[^>]*>/g,'')+'</span><h3 class="hd">'+s.t+'</h3><p class="lead" style="margin-bottom:28px">'+s.d+'</p><a class="btn bp" href="#contact">Discuss this</a></div>'+
-  '<div><p class="ph">What you get</p><ul class="ls">'+s.g.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p class="ph">Typical projects</p><ul class="ls">'+s.p.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';
+  for (const tab of solutionTabs.children) {
+    const selected = tab.dataset.k === cur;
+    tab.setAttribute('aria-selected',selected);
+    tab.tabIndex = selected ? 0 : -1;
+  }
+  const solution = S[cur];
+  const listItems = items => items.map(item => `<li>${item}</li>`).join('');
+  solutionPanel.setAttribute('aria-labelledby','solution-tab-'+cur);
+  solutionPanel.innerHTML = `
+    <div class="solution-overview">
+      <div>
+        <h2 class="hd">${solution.t}</h2>
+        <p>${solution.d}</p>
+      </div>
+      <a class="btn bp" href="#contact">Discuss your project <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="solution-details">
+      <section>
+        <h3 class="hd">What you get</h3>
+        <ul class="solution-deliverables">${listItems(solution.g)}</ul>
+      </section>
+      <section>
+        <h3 class="hd">Typical projects</h3>
+        <ul class="solution-projects">${listItems(solution.p)}</ul>
+      </section>
+    </div>`;
 }
 function openSol(k){cur=k;renderTabs();location.hash='solutions'}
 
 $('rows').innerHTML=K.map(function(k,i){return '<div class="row" tabindex="0" role="link" data-k="'+k+'"><small>0'+(i+1)+'</small><h3 class="hd">'+S[k].n+'</h3><p>'+S[k].d+'</p><span class="ra" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>'}).join('');
 $('rows').addEventListener('click',function(e){var r=e.target.closest('.row');if(r)openSol(r.dataset.k)});
 $('rows').addEventListener('keydown',function(e){var r=e.target.closest('.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSol(r.dataset.k)}});
-$('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b){cur=b.dataset.k;renderTabs();$('panel').style.animation='none';void $('panel').offsetWidth;$('panel').style.animation='in .5s cubic-bezier(.2,.8,.2,1)'}});
+solutionTabs.addEventListener('click',function(event){
+  const tab = event.target.closest('.tab');
+  if (!tab || tab.dataset.k === cur) return;
+  cur = tab.dataset.k;
+  renderTabs();
+});
+solutionTabs.addEventListener('keydown',function(event){
+  const index = K.indexOf(cur);
+  const targets = {
+    ArrowLeft: (index - 1 + K.length) % K.length,
+    ArrowRight: (index + 1) % K.length,
+    Home: 0,
+    End: K.length - 1
+  };
+  const target = targets[event.key];
+  if (typeof target !== 'number') return;
+  event.preventDefault();
+  cur = K[target];
+  renderTabs();
+  solutionTabs.children[target].focus();
+});
+solutionPanel.addEventListener('click',function(event){
+  if (event.target.closest('a[href="#contact"]')) setContactInterest(S[cur].n);
+});
 
 $('chips').addEventListener('click',function(e){
   var b=e.target.closest('.chip');if(!b)return;
@@ -95,6 +144,11 @@ function updateContactHint() {
     hint.getAnimations().forEach(animation => animation.cancel());
     hint.animate([{ opacity: .35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
   }
+}
+
+function setContactInterest(topic) {
+  contactInterest.value = topic;
+  updateContactHint();
 }
 
 (function(){
@@ -188,7 +242,7 @@ $('chips').addEventListener('keydown',function(e){
   var ks=FO.map(function(o){return o[0]}),i=ks.indexOf(document.activeElement.dataset.k),d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
   if(d&&i>-1){e.preventDefault();pick(ks[(i+d+ks.length)%ks.length],true,true)}
 });
-$('res').addEventListener('click',function(e){var b=e.target.closest('[data-talk]');if(b){contactInterest.value=S[b.dataset.talk].n;updateContactHint();location.hash='contact'}});
+$('res').addEventListener('click',function(e){var b=e.target.closest('[data-talk]');if(b){setContactInterest(S[b.dataset.talk].n);location.hash='contact'}});
 pick('agents',false,false);
 var ST=[
 {n:'Discover',d:'We start with conversations, not code. We learn your goals, your data and your constraints.',w:['A scoped problem statement','A review of your data and systems','Success measures agreed up front'],p:['A sponsor and a domain expert from your team','Our lead engineer']},

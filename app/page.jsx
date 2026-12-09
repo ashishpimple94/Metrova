@@ -116,9 +116,11 @@ export default function Home() {
 {/* SOLUTIONS */}
 <section className="pg" id="p-solutions" hidden>
 <div className="hero"><div className="w"><p className="lab">Solutions</p><h1 className="h2 hd" style={{ fontSize: "clamp(38px,6vw,80px)" }}>Practical AI and cloud engineering.</h1><p className="lead" style={{ marginTop: "22px", maxWidth: "620px" }}>Select a capability to see what’s included and the kinds of projects we deliver.</p>
-<div className="tabs" role="tablist" id="tabs"></div>
-<div className="panel" id="panel" role="tabpanel" aria-live="polite"></div>
 </div></div>
+<div className="w solution-browser">
+  <div className="tabs" role="tablist" id="tabs" aria-label="Solution capabilities"></div>
+  <div className="solution-panel" id="panel" role="tabpanel" tabIndex={0}></div>
+</div>
 </section>
 
 {/* PRODUCTS */}
