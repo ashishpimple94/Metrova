@@ -32,6 +32,20 @@ var cur='ai';
 
 const solutionTabs = $('tabs');
 const solutionPanel = $('panel');
+const aiSolutionCards = {
+  deliverables: [
+    { icon: 'ai', title: 'Opportunity shortlist', description: 'Ranked by expected impact and implementation effort.' },
+    { icon: 'layers', title: 'Working prototype', description: 'Tested against your data and real tasks.' },
+    { icon: 'agents', title: 'Workflow integration', description: 'Connects to the systems your team already uses.' },
+    { icon: 'ml', title: 'Success measures', description: 'Agree how to measure results before development.' },
+  ],
+  projects: [
+    { icon: 'mail', title: 'Document triage', description: 'Classify and route incoming documents and emails.' },
+    { icon: 'bot', title: 'Knowledge assistant', description: 'Answer questions using internal documents.' },
+    { icon: 'chat', title: 'Support drafts', description: 'Prepare customer replies for your team to review.' },
+    { icon: 'pulse', title: 'Recurring reports', description: 'Turn source data into clear, regular summaries.' },
+  ],
+};
 solutionTabs.innerHTML = K.map(key => `<button class="tab" id="solution-tab-${key}" type="button" role="tab" aria-controls="panel" data-k="${key}">${icon(key)}${S[key].n}</button>`).join('');
 
 function renderTabs(){
@@ -41,8 +55,18 @@ function renderTabs(){
     tab.tabIndex = selected ? 0 : -1;
   }
   const solution = S[cur];
-  const listItems = items => items.map(item => `<li>${item}</li>`).join('');
+  const cards = cur === 'ai' ? aiSolutionCards : {
+    deliverables: solution.g.map(title => ({ title })),
+    projects: solution.p.map(title => ({ title })),
+  };
+  const cardItems = items => items.map(item => `
+    <li class="solution-card rv">
+      ${item.icon ? icon(item.icon) : ''}
+      <h4>${item.title}</h4>
+      ${item.description ? `<p>${item.description}</p>` : ''}
+    </li>`).join('');
   solutionPanel.setAttribute('aria-labelledby','solution-tab-'+cur);
+  solutionPanel.querySelectorAll('.solution-card.rv:not(.in)').forEach(card => io?.unobserve(card));
   solutionPanel.innerHTML = `
     <div class="solution-overview">
       <div>
@@ -54,13 +78,14 @@ function renderTabs(){
     <div class="solution-details">
       <section>
         <h3 class="hd">What you get</h3>
-        <ul class="solution-deliverables">${listItems(solution.g)}</ul>
+        <ul class="solution-cards solution-deliverables">${cardItems(cards.deliverables)}</ul>
       </section>
       <section>
         <h3 class="hd">Typical projects</h3>
-        <ul class="solution-projects">${listItems(solution.p)}</ul>
+        <ul class="solution-cards solution-projects">${cardItems(cards.projects)}</ul>
       </section>
     </div>`;
+  observe();
 }
 function openSol(k){cur=k;renderTabs();location.hash='solutions'}
 
