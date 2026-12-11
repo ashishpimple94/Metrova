@@ -52,27 +52,54 @@ export async function POST(request) {
     greetingTimeout: 8000,
     socketTimeout: 12000,
   });
+  const sender = process.env.SMTP_FROM || user;
 
   try {
     await transporter.sendMail({
-      from: { name: "Metrova website", address: process.env.SMTP_FROM || user },
+      from: { name: "Metrova website", address: sender },
       to: contactEmail,
       replyTo: { address: email },
       subject: `Website enquiry: ${interest}`,
       text: [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        ...(phone ? [`Contact number: ${phone}`] : []),
-        `Company: ${company || "Not provided"}`,
-        `Interest: ${interest}`,
+        "Project details",
+        `Service: ${interest}`,
         `Timeline: ${timeline}`,
         "",
+        "Contact details",
+        `Name: ${name}`,
+        `Company: ${company || "Not provided"}`,
+        `Email: ${email}`,
+        ...(phone ? [`Contact number: ${phone}`] : []),
+        "",
+        "Project message",
         message,
       ].join("\n"),
     });
-    return Response.json({ message: "Thanks, your enquiry was sent. We’ll reply to your work email." });
   } catch (error) {
     console.error("Contact delivery failed", { code: error?.code, responseCode: error?.responseCode });
     return Response.json({ message: "Delivery could not be confirmed. Please try again or email us directly." }, { status: 502 });
+  }
+
+  try {
+    await transporter.sendMail({
+      from: { name: "Metrova", address: sender },
+      to: { address: email },
+      replyTo: contactEmail,
+      subject: "Metrova received your enquiry",
+      headers: { "Auto-Submitted": "auto-replied" },
+      text: [
+        "Thanks for contacting Metrova.",
+        "",
+        `We received your enquiry about ${interest}. Our team will review it and reply to this email address with the next step.`,
+        "",
+        "If you’d like to add anything in the meantime, reply to this email.",
+        "",
+        "Metrova",
+      ].join("\n"),
+    });
+    return Response.json({ message: "Thanks, your enquiry was sent. Check your email for a confirmation from Metrova." });
+  } catch (error) {
+    console.error("Contact acknowledgement failed", { code: error?.code, responseCode: error?.responseCode });
+    return Response.json({ message: "Thanks, your enquiry was sent. We’ll reply to your work email." });
   }
 }
