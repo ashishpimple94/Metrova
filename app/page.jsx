@@ -22,12 +22,12 @@ function IndiaLocation() {
   );
 }
 
-function ZorvynProductTitle() {
+function ZorvynProductTitle({ heading: Heading = "h3" }) {
   return (
-    <h3 className="hd pname zorvyn-title">
+    <Heading className="hd pname zorvyn-title">
       <Image src="/zorvyn-logo.svg" alt="" width={64} height={64} unoptimized />
       Zorvyn
-    </h3>
+    </Heading>
   );
 }
 
@@ -128,9 +128,9 @@ export default function Home() {
 <div className="hero"><div className="w"><p className="lab">Products</p><h1 className="h2 hd" style={{ fontSize: "clamp(38px,6vw,80px)", maxWidth: "900px" }}>Named products, built on our agents.</h1><p className="lead" style={{ marginTop: "22px", maxWidth: "620px" }}>Beyond custom projects, we ship products of our own. Each one does a single job well, with people in control.</p></div></div>
 <div className="sec"><div className="w">
 <div className="pgrid">
-<a className="pcard rv" href="#zorvyn"><div><span className="ptag">Social Media Agent</span><ZorvynProductTitle /><p>Learns your voice, plans your calendar, drafts posts and replies, and waits for your approval before anything goes live.</p><ul className="ls"><li>Brand voice memory</li><li>Approval before publishing</li><li>Full audit trail</li></ul></div>
+<a className="pcard rv" href="#zorvyn"><div><span className="ptag">Social Media Agent</span><ZorvynProductTitle heading="h2" /><p>Learns your voice, plans your calendar, drafts posts and replies, and waits for your approval before anything goes live.</p><ul className="ls"><li>Brand voice memory</li><li>Approval before publishing</li><li>Full audit trail</li></ul></div>
 <div className="pfoot"><span className="btn bp">View product</span><span className="plink" data-ext="https://zorvyn.metrova.in">zorvyn.metrova.in <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span></div></a>
-<a className="pcard psoon rv" href="#contact"><div><span className="ptag">Coming next</span><h3 className="hd pname">More soon</h3><p>We’re building more products. Tell us which job you’d like an agent to take on next.</p></div><div className="pfoot"><span className="btn bo">Suggest a product</span></div></a>
+<a className="pcard psoon rv" href="#contact"><div><span className="ptag">Coming next</span><h2 className="hd pname">More soon</h2><p>We’re building more products. Tell us which job you’d like an agent to take on next.</p></div><div className="pfoot"><span className="btn bo">Suggest a product</span></div></a>
 </div></div></div>
 <div className="dk band"><div className="w"><h2 className="h2 hd">Need something built for you?</h2><p className="lead" style={{ margin: "18px auto 32px", maxWidth: "480px" }}>Our team also builds custom agents, machine learning and cloud systems.</p><a className="btn" style={{ background: "var(--acc)", borderColor: "var(--acc)", color: "#fff" }} href="#contact">Start a conversation</a></div></div>
 </section>
@@ -268,8 +268,8 @@ export default function Home() {
 <div className="fg">
 <div><a className="fl hd" href="#home">metrova<b style={{ color: "var(--acc)" }}>.</b></a><p>Agentic AI, machine learning and secure cloud engineering for organisations that need AI to work in production.</p><p><a className="contact-email" href={contactEmailHref}>{contactEmail}</a><br /><IndiaLocation /></p>
 <div className="so"><a href="https://www.linkedin.com/" aria-label="Metrova on LinkedIn" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4v11H4zM6 4a2 2 0 110 4 2 2 0 010-4zM10 9h4v1.6c.6-1 1.8-1.8 3.4-1.8 3 0 3.6 2 3.6 4.6V20h-4v-5.6c0-1.3 0-2.9-1.8-2.9S14 12.8 14 14.3V20h-4z" /></svg></a><a href={contactEmailHref} aria-label="Email Metrova"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></a></div></div>
-<div><h4>Solutions</h4><ul><li><a href="#solutions" data-sol="ai">AI solutions</a></li><li><a href="#solutions" data-sol="agents">Agentic AI</a></li><li><a href="#solutions" data-sol="ml">Machine learning</a></li><li><a href="#solutions" data-sol="cloud">Cloud</a></li><li><a href="#solutions" data-sol="sec">Cloud security</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="#home">Home</a></li><li><a href="#products">Products</a></li><li><a href="#about">About</a></li><li><a href="#security">Security</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div><h2 className="footer-group-title">Solutions</h2><ul><li><a href="#solutions" data-sol="ai">AI solutions</a></li><li><a href="#solutions" data-sol="agents">Agentic AI</a></li><li><a href="#solutions" data-sol="ml">Machine learning</a></li><li><a href="#solutions" data-sol="cloud">Cloud</a></li><li><a href="#solutions" data-sol="sec">Cloud security</a></li></ul></div>
+<div><h2 className="footer-group-title">Company</h2><ul><li><a href="#home">Home</a></li><li><a href="#products">Products</a></li><li><a href="#about">About</a></li><li><a href="#security">Security</a></li><li><a href="#contact">Contact</a></li></ul></div>
 </div>
 <div className="fbot"><span>© 2026 Metrova. All rights reserved.</span><span>AI · Machine learning · Cloud · Security</span></div>
 </div></footer>

@@ -413,7 +413,7 @@ textarea{min-height:140px;resize:vertical}
 }
 .ft{background:var(--card);border-top:1px solid var(--line);color:var(--mute);font-size:15px}
 .ft .fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;padding:44px 0 48px}
-.ft h4{margin:0 0 18px;font:600 14px 'Hanken Grotesk',sans-serif;color:var(--ink)}
+.footer-group-title{margin:0 0 18px;font:600 14px 'Hanken Grotesk',sans-serif;color:var(--ink)}
 .ft ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .ft a{transition:color .2s}.ft a:hover{color:var(--acc)}
 .ft .fl{font-size:28px;color:var(--ink);display:inline-block;margin-bottom:14px}
@@ -451,8 +451,8 @@ textarea{min-height:140px;resize:vertical}
 .steps[hidden]{display:none}
 .stp{margin-top:48px}
 .sb{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.sbt{position:relative;background:none;border:0;border-bottom:2px solid var(--line);text-align:left;padding:0 0 18px;min-height:64px;cursor:pointer;color:var(--mute);font:600 14px 'Hanken Grotesk',sans-serif;opacity:.75;transition:opacity .2s}
-.sbt:hover,.sbt[aria-selected="true"]{opacity:1}
+.sbt{position:relative;background:none;border:0;border-bottom:2px solid var(--line);text-align:left;padding:0 0 18px;min-height:64px;cursor:pointer;color:var(--mute);font:600 14px 'Hanken Grotesk',sans-serif;transition:color .2s}
+.sbt:hover,.sbt[aria-selected="true"]{color:var(--ink)}
 .sbt b{display:block;margin-top:4px;color:var(--ink);font:700 clamp(18px,2vw,24px) 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
 .sbt i{position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--acc)}
 .sbt.dn i{width:100%}
@@ -714,7 +714,7 @@ p,li{text-wrap:pretty}
 .row h3,.steps h3,.card h3,.sp h3{letter-spacing:-.035em;line-height:1.05}
 .row p,.card p,.steps p,.sp p,.acc details p,.res p,.fres p{line-height:1.6;max-width:62ch}
 .acc details p{font-size:18px}
-.sp small,.fs small,.fres .tg,.ft h4{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600}
+.sp small,.fs small,.fres .tg,.footer-group-title{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600}
 .fres .tg{letter-spacing:.12em}
 .sbt{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .sbt b{font-size:clamp(19px,2.2vw,26px);letter-spacing:-.035em;text-transform:none;margin-top:6px}
