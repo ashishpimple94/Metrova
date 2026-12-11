@@ -299,11 +299,23 @@ window.addEventListener('resize',sc);
 window.addEventListener('hashchange',sc);
 $('top').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
 sc();
-$('nf').addEventListener('submit',function(e){
-  e.preventDefault();var v=$('ne').value.trim();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('fm').textContent='Please enter a valid email address.';return}
-  $('fm').textContent='Thank you. Your email app should open to confirm.';
-  window.location.href=contactMailto+'?subject='+encodeURIComponent('Subscribe')+'&body='+encodeURIComponent('Please add me to updates: '+v);
+const updatesEmail = $('ne');
+const updatesFeedback = $('fm');
+updatesEmail.addEventListener('input',function(){
+  updatesEmail.removeAttribute('aria-invalid');
+  updatesFeedback.textContent = '';
+});
+$('nf').addEventListener('submit',function(event){
+  event.preventDefault();
+  const email = updatesEmail.value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    updatesEmail.setAttribute('aria-invalid','true');
+    updatesFeedback.textContent = 'Enter a valid work email address.';
+    updatesEmail.focus();
+    return;
+  }
+  updatesFeedback.textContent = 'Send the draft from your email app to request updates.';
+  window.location.href = contactMailto+'?subject='+encodeURIComponent('Metrova updates request')+'&body='+encodeURIComponent('Please add me to Metrova updates: '+email);
 });
 document.querySelector('.ft').addEventListener('click',function(e){var a=e.target.closest('[data-sol]');if(a){e.preventDefault();openSol(a.dataset.sol);window.scrollTo({top:0,behavior:"instant"})}});
 (function(){

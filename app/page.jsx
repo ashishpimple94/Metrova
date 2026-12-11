@@ -246,12 +246,30 @@ export default function Home() {
 </main>
 
 <footer className="ft"><div className="w">
+<section className="footer-updates" aria-labelledby="updates-title">
+  <div className="updates-intro">
+    <span className="updates-icon" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+    </span>
+    <div>
+      <h2 className="hd" id="updates-title">Get Metrova updates</h2>
+      <p>Occasional notes on AI, cloud and security.</p>
+    </div>
+  </div>
+  <form className="nf" id="nf" noValidate>
+    <label htmlFor="ne">Work email</label>
+    <div className="updates-controls">
+      <input id="ne" type="email" autoComplete="email" placeholder="you@company.com" maxLength={254} aria-describedby="fm" required />
+      <button className="btn bp" type="submit">Request updates <span aria-hidden="true">↗</span></button>
+    </div>
+    <div className="fm" id="fm" role="status"></div>
+  </form>
+</section>
 <div className="fg">
 <div><a className="fl hd" href="#home">metrova<b style={{ color: "var(--acc)" }}>.</b></a><p>Agentic AI, machine learning and secure cloud engineering for organisations that need AI to work in production.</p><p><a className="contact-email" href={contactEmailHref}>{contactEmail}</a><br /><IndiaLocation /></p>
 <div className="so"><a href="https://www.linkedin.com/" aria-label="Metrova on LinkedIn" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4v11H4zM6 4a2 2 0 110 4 2 2 0 010-4zM10 9h4v1.6c.6-1 1.8-1.8 3.4-1.8 3 0 3.6 2 3.6 4.6V20h-4v-5.6c0-1.3 0-2.9-1.8-2.9S14 12.8 14 14.3V20h-4z" /></svg></a><a href={contactEmailHref} aria-label="Email Metrova"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg></a></div></div>
 <div><h4>Solutions</h4><ul><li><a href="#solutions" data-sol="ai">AI solutions</a></li><li><a href="#solutions" data-sol="agents">Agentic AI</a></li><li><a href="#solutions" data-sol="ml">Machine learning</a></li><li><a href="#solutions" data-sol="cloud">Cloud</a></li><li><a href="#solutions" data-sol="sec">Cloud security</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="#home">Home</a></li><li><a href="#products">Products</a></li><li><a href="#about">About</a></li><li><a href="#security">Security</a></li><li><a href="#contact">Contact</a></li></ul></div>
-<div><h4>Stay in touch</h4><p>Occasional notes on AI, cloud and security. No spam.</p><form className="nf" id="nf" noValidate><input id="ne" type="email" placeholder="Work email" aria-label="Work email" autoComplete="email" /><button className="btn bp" type="submit">Subscribe</button></form><div className="fm" id="fm" role="status"></div></div>
 </div>
 <div className="fbot"><span>© 2026 Metrova. All rights reserved.</span><span>AI · Machine learning · Cloud · Security</span></div>
 </div></footer>
