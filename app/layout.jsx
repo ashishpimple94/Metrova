@@ -1,6 +1,4 @@
-import "@fontsource-variable/bricolage-grotesque/standard.css";
-import "@fontsource-variable/hanken-grotesk";
-import "@fontsource/instrument-serif/latin.css";
+import "./fonts.css";
 import "./globals.css";
 
 const title = "AI Agents, Machine Learning & Secure Cloud | Metrova";
