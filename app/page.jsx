@@ -73,10 +73,10 @@ export default function Home() {
 {/* HOME */}
 <section className="pg" id="p-home">
 <div className="hero"><div className="orbs" aria-hidden="true"><i></i><i></i><i></i></div><div className="w">
-<h1 className="h1 hd"><span className="ln"><span>AI that does <span className="sf">real</span></span></span><span className="ln"><span style={{ animationDelay: ".12s" }}>work, built on</span></span><span className="ln"><span style={{ animationDelay: ".24s" }}><span className="gt" style={{ display: "inline" }}>a secure cloud.</span></span></span></h1>
+<h1 className="h1 hd"><span className="ln">AI that does <span className="sf">real</span></span>{" "}<span className="ln">work, built on</span>{" "}<span className="ln">a secure cloud.</span></h1>
 <canvas className="hero-network" aria-hidden="true" />
 <div className="hrow">
-<p className="lead fade" style={{ maxWidth: "540px", animationDelay: ".7s" }}>Metrova is a specialist team building agentic AI, machine learning and cloud systems for organisations that need them to work in production, not just in a demo.</p>
+<p className="lead" style={{ maxWidth: "540px" }}>Metrova is a specialist team building agentic AI, machine learning and cloud systems for organisations that need them to work in production, not just in a demo.</p>
 <div className="badge fade" style={{ animationDelay: ".9s" }}><svg className="t" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs><text><textPath href="#cp" textLength="486" lengthAdjust="spacing">AI · ML · CLOUD · SECURITY · AGENTS · </textPath></text></svg><a href="#solutions" aria-label="Explore solutions"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></div>
 </div>
 </div></div>

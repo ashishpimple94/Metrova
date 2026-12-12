@@ -1,8 +1,29 @@
+import "@fontsource-variable/bricolage-grotesque/standard.css";
+import "@fontsource-variable/hanken-grotesk";
+import "@fontsource/instrument-serif/latin.css";
 import "./globals.css";
 
+const title = "AI Agents, Machine Learning & Secure Cloud | Metrova";
+const description = "Metrova builds AI agents, machine learning systems and secure cloud infrastructure. Work with us to automate workflows and bring AI into production.";
+
 export const metadata = {
-  title: "Metrova – AI, ML and secure cloud",
-  description: "Multi-page website for Metrova, a startup building agentic AI, machine learning, cloud and cloud security solutions, and its social media agent product Zorvyn. Visitors browse Home, Solutions (tabbed), Zorvyn, Security, About and Contact pages, try a quick solution finder, a Zorvyn approval demo and send an enquiry. Clean editorial look in warm paper tones with a vermilion accent, similar to a consultancy or SaaS marketing site.",
+  metadataBase: new URL("https://metrova.in"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Metrova",
+    locale: "en_IN",
+    title,
+    description,
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+  },
 };
 
 export const viewport = {
@@ -14,11 +35,6 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Hanken+Grotesk:wght@300..700&family=Instrument+Serif:ital@0;1&display=swap" />
-      </head>
       <body>{children}</body>
     </html>
   );
