@@ -5,6 +5,10 @@
   if(!track||!canvas)return;
   const blocks=[...document.querySelectorAll('[data-story]')], meter=document.querySelector('.story-meter i');
   const preference=matchMedia('(prefers-reduced-motion: reduce)');
+  // Mobile, battery-constrained and software-rendered devices skip expensive GPU compilation.
+  const lightweight=matchMedia('(max-width: 900px), (pointer: coarse)').matches ||
+    (navigator.hardwareConcurrency||8)<=4 || (navigator.deviceMemory||8)<=4 ||
+    navigator.connection?.saveData===true;
   const burger=document.querySelector('.burger'),nav=document.querySelector('.navpanel');
   const closeMenu=()=>{burger.setAttribute('aria-expanded','false');nav.classList.remove('open')};
   if(!compact){
@@ -33,7 +37,7 @@
     }
   }
   function copy(t,intro){
-    const mobile=innerWidth<=850,instant=preference.matches;
+    const mobile=innerWidth<=850,instant=preference.matches||lightweight;
     resolve(scrambles[0],instant?1:(intro-.13)/.78,intro);
     resolve(scrambles[1],instant?1:(t-4.05)/.65,t);
     resolve(scrambles[2],instant?1:(t-13.5)/.65,t);
@@ -151,7 +155,7 @@
     float id=float(gl_InstanceID),n=id+float(uMode)*1000.;
     vec3 r=seed(n);
     float growth=uMode==0?mix(0.05,1.,sm(.14,2.1,uIntro)):uMode==1?sm(4.6,5.9,uStory):uMode==2?sm(9.,10.4,uStory):1.;
-    float t=uDots?1.:float(gl_VertexID/2)/96.;
+    float t=uDots?1.:float(gl_VertexID/2)/48.;
     float end=1.;
     if(uMode==0){float wall=mix(.47,.55,sm(3.2,7.,uStory));end=clamp((1.03-(wall*2.-1.))/(1.62*(.87+.2*r.z)),.1,1.);end=mix(1.,end,sm(1.4,2.8,uIntro));}
     if(uMode==1){end=mix(1.,clamp(.68+r.y*.14,.2,1.),sm(8.4,9.4,uStory));}
@@ -214,11 +218,14 @@
   `;
   // The same scroll story on devices without a GPU context.
   function makeCanvasFallback() {
-    const surface=document.createElement('canvas');surface.id='fibres';surface.setAttribute('aria-hidden','true');
-    canvas.replaceWith(surface);const ctx=surface.getContext('2d');if(!ctx)return null;
+    let surface=canvas;let ctx=surface.getContext('2d',{alpha:false});
+    // A WebGL context cannot be converted to 2D; replace only on a GPU fallback.
+    if(!ctx){surface=document.createElement('canvas');surface.id='fibres';surface.setAttribute('aria-hidden','true');
+      document.querySelector('#fibres')?.replaceWith(surface);ctx=surface.getContext('2d',{alpha:false});}
+    if(!ctx)return null;
     let w=0,h=0,dpr=1;
     const rand=n=>{const k=Math.sin(n*127.1+311.7)*43758.5453123;return k-Math.floor(k)};
-    const seeds=Array.from({length:5},(_,m)=>Array.from({length:720},(_,i)=>[rand(i+m*1000+1),rand(i+m*1000+53),rand(i+m*1000+173)]));
+    const seeds=Array.from({length:5},(_,m)=>Array.from({length:lightweight?128:240},(_,i)=>[rand(i+m*1000+1),rand(i+m*1000+53),rand(i+m*1000+173)]));
     function coords(mode,q,r,p,time,ar){
       const [a,b,c]=r,narrow=ar<1.06,step=smooth;
       if(mode<2){
@@ -254,7 +261,8 @@
       const phi=a*6.283+.09*Math.sin(q*3+time*.6)+q*.21;return[radius*Math.cos(phi),radius*Math.sin(phi)*.72+.31]
     }
     return (p,time,intro)=>{
-      const nw=surface.clientWidth,nh=surface.clientHeight,nd=Math.min(devicePixelRatio||1,1.4);
+      const nw=surface.clientWidth,nh=surface.clientHeight;
+      const nd=Math.min(devicePixelRatio||1,lightweight?.85:1.15,Math.sqrt((lightweight?320000:850000)/Math.max(1,nw*nh)));
       if(nw!==w||nh!==h||nd!==dpr){w=nw;h=nh;dpr=nd;surface.width=Math.max(1,w*dpr);surface.height=Math.max(1,h*dpr)}
       if(!w||!h)return;const ar=w/h;
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation='source-over';ctx.fillStyle='#0e0904';ctx.fillRect(0,0,w,h);
@@ -264,24 +272,31 @@
       for(const [mode,alpha,count,dots] of layers){
         if(alpha<.003)continue;
         const growth=mode===0?mix(.05,1,smooth(.14,2.1,intro)):mode===1?smooth(4.6,5.9,p):mode===2?smooth(9,10.4,p):1;
-        const visibleCount=mode===0?Math.round(mix(90,count,smooth(.25,2,intro))):count;
-        for(let i=0;i<visibleCount;i++){
-          const r=seeds[mode][i], [a,b,c]=r;
-          let end=1;
-          if(mode===0){const wall=mix(.47,.55,smooth(3.2,7,p));end=mix(1,clamp((1.03-(wall*2-1))/(1.62*(.87+.2*c)),.1,1),smooth(1.4,2.8,intro))}
-          if(mode===1)end=mix(1,.68+b*.14,smooth(8.4,9.4,p));
-          const start=screen(coords(mode,0,r,p,time,ar)),tip=screen(coords(mode,growth*end,r,p,time,ar));
-          const bright=alpha*(.19+c*.30);
-          const grad=ctx.createLinearGradient(start[0],start[1],tip[0]+.001,tip[1]+.001);
-          grad.addColorStop(0,'rgba(247,230,196,'+bright*.07+')');
-          grad.addColorStop(.25,'rgba(231,189,100,'+bright*.56+')');
-          grad.addColorStop(.74,'rgba(247,215,157,'+bright+')');
-          grad.addColorStop(1,'rgba(165,110,54,'+bright*.15+')');
-          ctx.strokeStyle=grad;ctx.lineWidth=.45+c*.75;ctx.beginPath();ctx.moveTo(...start);
-          for(let j=1;j<=36;j++){const v=screen(coords(mode,j/36*growth*end,r,p,time,ar));ctx.lineTo(...v)}
+        const budget=lightweight?80:160;
+        const visibleCount=Math.round(Math.min(budget,count)*(mode===0?mix(.55,1,smooth(.25,2,intro)):1));
+        const steps=lightweight?14:22;
+        // Batch each brightness band into one path and share one gradient per layer.
+        const start=screen(coords(mode,0,[.5,.5,.5],p,time,ar));
+        const tip=screen(coords(mode,growth,[.5,.5,.5],p,time,ar));
+        const grad=ctx.createLinearGradient(start[0],start[1],tip[0]+.001,tip[1]+.001);
+        grad.addColorStop(0,'rgba(247,230,196,.18)');
+        grad.addColorStop(.25,'rgba(231,189,100,.65)');
+        grad.addColorStop(.74,'rgba(247,215,157,.95)');
+        grad.addColorStop(1,'rgba(165,110,54,.20)');
+        ctx.strokeStyle=grad;
+        for(let band=0;band<3;band++){
+          ctx.beginPath();ctx.lineWidth=.75+band*.22;ctx.globalAlpha=alpha*(.42+band*.19);
+          for(let i=band;i<visibleCount;i+=3){
+            const r=seeds[mode][i], [a,b,c]=r;
+            let end=1;
+            if(mode===0){const wall=mix(.47,.55,smooth(3.2,7,p));end=mix(1,clamp((1.03-(wall*2-1))/(1.62*(.87+.2*c)),.1,1),smooth(1.4,2.8,intro))}
+            if(mode===1)end=mix(1,.68+b*.14,smooth(8.4,9.4,p));
+            ctx.moveTo(...screen(coords(mode,0,r,p,time,ar)));
+            for(let j=1;j<=steps;j++)ctx.lineTo(...screen(coords(mode,j/steps*growth*end,r,p,time,ar)));
+          }
           ctx.stroke();
-          if(dots>.02&&b>.37){const size=1.0+c*2.1;ctx.fillStyle='rgba(247,230,196,'+dots*alpha*(.12+c*.4)+')';ctx.beginPath();ctx.arc(tip[0],tip[1],size,0,Math.PI*2);ctx.fill();if(i%15===0){const g=ctx.createRadialGradient(tip[0],tip[1],0,tip[0],tip[1],size*9);g.addColorStop(0,'rgba(247,210,135,'+dots*alpha*.22+')');g.addColorStop(1,'rgba(247,210,135,0)');ctx.fillStyle=g;ctx.fillRect(tip[0]-size*9,tip[1]-size*9,size*18,size*18)}}
         }
+        ctx.globalAlpha=1;
         if(mode<2){const pt=screen(coords(mode,0,[.5,.5,.5],p,time,ar)),rad=h*.16,g=ctx.createRadialGradient(pt[0],pt[1],0,pt[0],pt[1],rad);g.addColorStop(0,'rgba(247,230,196,'+alpha*.55+')');g.addColorStop(.15,'rgba(231,189,100,'+alpha*.13+')');g.addColorStop(1,'rgba(231,189,100,0)');ctx.fillStyle=g;ctx.fillRect(pt[0]-rad,pt[1]-rad,rad*2,rad*2)}
       }
       ctx.globalCompositeOperation='source-over';
@@ -289,7 +304,8 @@
   }
   let gl=null,draw=null,resizeGL=null;
   try {
-    gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,premultipliedAlpha:false,powerPreference:'high-performance'});
+    if(lightweight||preference.matches)throw Error('Lightweight rendering selected');
+    gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,premultipliedAlpha:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:true});
     if(!gl)throw Error('WebGL2 unavailable');
     const make=(vs,fs)=>{
       function shader(type,source){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
@@ -303,7 +319,7 @@
     const floating=!!gl.getExtension('EXT_color_buffer_float')&&!!gl.getExtension('EXT_float_blend');
     let targets=[],w=0,h=0,dpr=1;
     function target(tw,th){const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,floating?gl.RGBA16F:gl.RGBA8,tw,th,0,gl.RGBA,floating?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Render target unavailable');return {tex,fb,w:tw,h:th}}
-    resizeGL=()=>{dpr=Math.min(devicePixelRatio||1,1.6,1920/Math.max(1,canvas.clientWidth));const nw=Math.max(1,Math.round(canvas.clientWidth*dpr)),nh=Math.max(1,Math.round(canvas.clientHeight*dpr));if(nw===w&&nh===h)return;w=canvas.width=nw;h=canvas.height=nh;targets.forEach(o=>{gl.deleteTexture(o.tex);gl.deleteFramebuffer(o.fb)});targets=[target(w,h),target(Math.max(1,w>>2),Math.max(1,h>>2)),target(Math.max(1,w>>2),Math.max(1,h>>2)),target(Math.max(1,w>>3),Math.max(1,h>>3)),target(Math.max(1,w>>3),Math.max(1,h>>3))];gl.bindFramebuffer(gl.FRAMEBUFFER,null)};
+    resizeGL=()=>{dpr=Math.min(devicePixelRatio||1,1.15,1600/Math.max(1,canvas.clientWidth),Math.sqrt(1050000/Math.max(1,canvas.clientWidth*canvas.clientHeight)));const nw=Math.max(1,Math.round(canvas.clientWidth*dpr)),nh=Math.max(1,Math.round(canvas.clientHeight*dpr));if(nw===w&&nh===h)return;w=canvas.width=nw;h=canvas.height=nh;targets.forEach(o=>{gl.deleteTexture(o.tex);gl.deleteFramebuffer(o.fb)});targets=[target(w,h),target(Math.max(1,w>>2),Math.max(1,h>>2)),target(Math.max(1,w>>2),Math.max(1,h>>2)),target(Math.max(1,w>>3),Math.max(1,h>>3)),target(Math.max(1,w>>3),Math.max(1,h>>3))];gl.bindFramebuffer(gl.FRAMEBUFFER,null)};
     function use(t){gl.bindFramebuffer(gl.FRAMEBUFFER,t?.fb||null);gl.viewport(0,0,t?.w||w,t?.h||h)}
     function bind(t,i){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t.tex)}
     function pass(src,dst,x,y){use(dst);gl.useProgram(blur);bind(src,0);gl.uniform1i(blSrc,0);gl.uniform2f(blStep,x,y);gl.drawArrays(gl.TRIANGLES,0,3)}
@@ -317,31 +333,42 @@
         [3,smooth(15.85,16.3,t)*(1-smooth(18.2,18.65,t)),560,0],
         [4,smooth(18.55,18.95,t)*(1-.12*smooth(21.4,22.6,t)),720,0]
       ];
-      for(const [mode,alpha,count,dot] of modes){if(alpha<.003)continue;gl.uniform1i(uniforms.uMode,mode);gl.uniform1f(uniforms.uOpacity,alpha);gl.uniform1i(uniforms.uDots,0);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,194,count);if(dot>.003){gl.uniform1i(uniforms.uDots,1);gl.uniform1f(uniforms.uOpacity,alpha*dot);gl.drawArraysInstanced(gl.POINTS,0,1,count)}}
+      for(const [mode,alpha,count,dot] of modes){if(alpha<.003)continue;gl.uniform1i(uniforms.uMode,mode);gl.uniform1f(uniforms.uOpacity,alpha);gl.uniform1i(uniforms.uDots,0);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,98,Math.ceil(count*.72));if(dot>.003){gl.uniform1i(uniforms.uDots,1);gl.uniform1f(uniforms.uOpacity,alpha*dot);gl.drawArraysInstanced(gl.POINTS,0,1,Math.ceil(count*.72))}}
       gl.disable(gl.BLEND);
       pass(targets[0],targets[1],1/targets[1].w,0);pass(targets[1],targets[2],0,1/targets[2].h);
       pass(targets[2],targets[3],1/targets[3].w,0);pass(targets[3],targets[4],0,1/targets[4].h);
       use(null);gl.useProgram(comp);[targets[0],targets[2],targets[4]].forEach((a,i)=>{bind(a,i);gl.uniform1i(compLoc[i],i)});gl.drawArrays(gl.TRIANGLES,0,3);
     };
     resizeGL();stage.dataset.renderer='webgl2';
-  } catch(error) {console.warn('Metrova fibres: '+error.message);draw=makeCanvasFallback();stage.dataset.renderer=draw?'canvas2d':'fallback';}
+  } catch(error) {if(!lightweight&&!preference.matches)console.warn('Metrova fibres: '+error.message);draw=makeCanvasFallback();stage.dataset.renderer=draw?'canvas2d':'fallback';}
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();draw=makeCanvasFallback();stage.dataset.renderer=draw?'canvas2d':'fallback';schedule()});
-  let began=performance.now(),last=began,sSm=0,frame=0,visible=true,saved=0;
+  // Draw only while the story is changing. Keep the last frame at rest instead of
+  // feeding the GPU / CPU forever. Frame pacing bounds work on slow phones.
+  let began=performance.now(),last=began,sSm=0,frame=0,visible=false,painted=0,force=true;
+  const minInterval=lightweight?1000/15:1000/30;
   function tick(now){
     frame=0;
+    if(!visible||document.hidden)return;
+    if(!force&&now-painted<minInterval){schedule();return}
     const r=track.getBoundingClientRect(),len=Math.max(1,compact?r.height:r.height-stage.clientHeight),target=clamp(-r.top/len)*18;
-    const dt=Math.min(80,now-last);last=now;
-    sSm=preference.matches?target:mix(sSm,target,1-Math.exp(-dt/150));
-    const t=compact?mix(3.2,5.7,sSm/18):storyTime(sSm),intro=preference.matches?3:Math.min(3,(now-began)/1000);
+    const dt=Math.min(100,Math.max(16,now-last));last=now;
+    sSm=preference.matches?target:mix(sSm,target,1-Math.exp(-dt/(lightweight?85:150)));
+    if(Math.abs(sSm-target)<.035)sSm=target;
+    const t=compact?mix(3.2,5.7,sSm/18):storyTime(sSm);
+    // Fast mobile first paint: fully resolved copy and fully formed golden artwork.
+    const intro=(lightweight||preference.matches)?3:Math.min(3,(now-began)/1000);
     if(!compact){copy(t,intro);meter.style.transform='scaleX('+(sSm/18)+')'}
-    if(draw&&visible){try{draw(t,preference.matches?0:(now-began)/1000,intro)}catch(e){console.warn(e);draw=makeCanvasFallback();stage.dataset.renderer=draw?'canvas2d':'fallback'}}
-    saved=target;
-    if(visible&&(!preference.matches||Math.abs(sSm-target)>.002))schedule();
+    if(draw){try{draw(t,preference.matches?0:(now-began)/1000,intro)}catch(e){draw=makeCanvasFallback();stage.dataset.renderer=draw?'canvas2d':'fallback';force=true}}
+    painted=now;force=false;
+    if(visible&&!preference.matches&&(Math.abs(sSm-target)>.035||intro<3))schedule();
   }
-  function schedule(){if(!frame)frame=requestAnimationFrame(tick)}
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;last=performance.now();if(visible)schedule();else{cancelAnimationFrame(frame);frame=0}},{threshold:0}).observe(track);
-  addEventListener('scroll',()=>{if(visible)schedule()},{passive:true});
-  addEventListener('resize',schedule,{passive:true});
-  preference.addEventListener?.('change',schedule);
-  schedule();
+  function schedule(){if(!frame&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
+  function invalidate(){force=true;schedule()}
+  function visibility(on){visible=on;last=performance.now();if(on)invalidate();else{cancelAnimationFrame(frame);frame=0}}
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>visibility(e.isIntersecting),{threshold:0}).observe(track);
+  else visibility(true);
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',invalidate,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0}else invalidate()});
+  preference.addEventListener?.('change',invalidate);
 })();

@@ -10,19 +10,21 @@
   const rm=matchMedia('(prefers-reduced-motion: reduce)');
   const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
   const hash=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453123;return v-Math.floor(v)};
-  const seeds=Array.from({length:156},(_,i)=>({r:hash(i+3),s:hash(i+76),phase:hash(i+199)*Math.PI*2,weight:hash(i+451)}));
-  let w=0,h=0,ratio=1,visible=false,raf=0,prior=0,scroll=0,started=performance.now();
+  const lightweight=matchMedia('(max-width:900px), (pointer:coarse)').matches || (navigator.hardwareConcurrency||8)<=4 || (navigator.deviceMemory||8)<=4;
+  const seeds=Array.from({length:lightweight?64:120},(_,i)=>({r:hash(i+3),s:hash(i+76),phase:hash(i+199)*Math.PI*2,weight:hash(i+451)}));
+  let w=0,h=0,ratio=1,visible=false,raf=0,prior=0,scroll=0,started=performance.now(),target=0,painted=0,force=true;
   function size(){
-    const nw=canvas.clientWidth,nh=canvas.clientHeight,nr=Math.min(devicePixelRatio||1,1.4,1600/Math.max(1,nw));
+    const nw=canvas.clientWidth,nh=canvas.clientHeight,nr=Math.min(devicePixelRatio||1,lightweight?.8:1.15,Math.sqrt((lightweight?250000:850000)/Math.max(1,nw*nh)));
     if(nw===w&&nh===h&&nr===ratio)return;
     w=nw;h=nh;ratio=nr;canvas.width=Math.max(1,Math.round(w*ratio));canvas.height=Math.max(1,Math.round(h*ratio));
   }
   function draw(now){
     size();if(!w||!h)return;
     const rect=main.getBoundingClientRect(),range=Math.max(1,rect.height-innerHeight*.35);
-    const target=isCTA?clamp((innerHeight-rect.top)/(innerHeight+rect.height)):clamp(-rect.top/range);
+    target=isCTA?clamp((innerHeight-rect.top)/(innerHeight+rect.height)):clamp(-rect.top/range);
     const dt=Math.min(75,now-prior||16);prior=now;
-    scroll=rm.matches?target:scroll+(target-scroll)*(1-Math.exp(-dt/150));
+    scroll=rm.matches?target:scroll+(target-scroll)*(1-Math.exp(-dt/(lightweight?85:150)));
+    if(Math.abs(target-scroll)<.003)scroll=target;
     const time=rm.matches?0:(now-started)/1000;
     ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter';
     const intro=isCTA?1:clamp((rect.bottom)/Math.max(1,h*.40)),fade=isCTA?1:clamp(rect.bottom/h);
@@ -70,12 +72,20 @@
     }
     ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
   }
-  function schedule(){if(!raf&&visible)raf=requestAnimationFrame(frame)}
-  function frame(now){raf=0;if(!visible)return;draw(now);if(!rm.matches)schedule()}
-  function visibility(on){visible=on;if(on){prior=performance.now();schedule()}else{cancelAnimationFrame(raf);raf=0}}
-  if('IntersectionObserver' in window){new IntersectionObserver(([entry])=>visibility(entry.isIntersecting),{rootMargin:'100px 0px'}).observe(main)}else visibility(true);
-  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
-  rm.addEventListener?.('change',schedule);
+  const minInterval=lightweight?1000/15:1000/30;
+  function schedule(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(frame)}
+  function invalidate(){force=true;schedule()}
+  function frame(now){
+    raf=0;if(!visible||document.hidden)return;
+    if(!force&&now-painted<minInterval){schedule();return}
+    draw(now);painted=now;force=false;
+    if(!rm.matches&&Math.abs(target-scroll)>.003)schedule();
+  }
+  function visibility(on){visible=on;if(on){prior=performance.now();invalidate()}else{cancelAnimationFrame(raf);raf=0}}
+  if('IntersectionObserver' in window){new IntersectionObserver(([entry])=>visibility(entry.isIntersecting),{rootMargin:'0px'}).observe(main)}else visibility(true);
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',invalidate,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else invalidate()});
+  rm.addEventListener?.('change',invalidate);
   }
   mount(document.querySelector('main'));
   mount(document.querySelector('.footer-stage'),true);
