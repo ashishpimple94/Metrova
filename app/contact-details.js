@@ -6,6 +6,11 @@ export const contactTopics = [
   "Machine learning",
   "Cloud",
   "Cloud security",
+  "AI agents",
+  "Automation",
+  "Custom AI",
+  "Zorvyn AI",
+  "Other",
   "Something else",
 ];
 

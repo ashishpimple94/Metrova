@@ -3,4 +3,8 @@
   <url>
     <loc>https://metrova.in/</loc>
   </url>
+  <url><loc>https://metrova.in/about</loc></url>
+  <url><loc>https://metrova.in/products</loc></url>
+  <url><loc>https://metrova.in/solutions</loc></url>
+  <url><loc>https://metrova.in/contact</loc></url>
 </urlset>
