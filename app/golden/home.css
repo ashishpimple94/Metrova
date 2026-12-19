@@ -261,3 +261,8 @@ main.content-fibres h2,main.content-fibres .intro-text{ text-shadow:0 2px 10px #
 @media(max-height:650px) and (max-width:850px){.product-fibre-track .story-copy p{font-size:15px;line-height:1.4}.product-fibre-track .story-hero h1{font-size:clamp(27px,6.8vw,39px)}.product-fibre-track .story-actions{margin-top:15px}}
 .product-fibre-track .story-platform::before,.product-fibre-track .story-solution::before{content:"";position:absolute;z-index:-1;inset:-26% -10%;background:radial-gradient(ellipse at center,#0e0904e0,#0e0904a0 46%,transparent 75%);pointer-events:none}
 .product-fibre-track .story-platform h2,.product-fibre-track .story-platform p,.product-fibre-track .story-solution h2,.product-fibre-track .story-solution p{text-shadow:0 2px 8px #0e0904,0 0 20px #0e0904}
+
+/* Warm gold CTA with a text-only spark (no platform-coloured emoji). */
+.story-button.primary.explore-products{background:linear-gradient(120deg,#f5dfad,#d7a74d);border-color:#f4d99f;color:#241806;box-shadow:0 8px 28px #c8985133}
+.story-button.primary.explore-products:hover{background:linear-gradient(120deg,#fff0ce,#e7bb65)}
+.story-button.primary.explore-products span{background:#241806;color:#f9dfa4;font-family:Arial,sans-serif}

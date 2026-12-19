@@ -47,8 +47,8 @@ export default function Home() {
             </h1>
             <p>{"We build intelligent AI agents and automation solutions for ambitious businesses."}</p>
             <div className={"story-actions"}>
-              <a className={"story-button primary"} href={"/products"}>{"Explore Products "}
-                <span aria-hidden={"true"}>{"✳"}</span>
+              <a className={"story-button primary explore-products"} href={"/products"}>{"Explore Products "}
+                <span aria-hidden={"true"}>{"✦"}</span>
               </a>
               <a className={"story-button"} href={"/contact#inquiry"}>{"Request a demo"}</a>
             </div>
@@ -77,8 +77,8 @@ export default function Home() {
             </h2>
           </div>
           <div className={"story-copy story-chapter story-product-cta"} data-chapter={"2"} aria-hidden={"true"} inert={true}>
-            <a className={"story-button primary"} href={"/products"}>{"Explore Products "}
-              <span aria-hidden={"true"}>{"✳"}</span>
+            <a className={"story-button primary explore-products"} href={"/products"}>{"Explore Products "}
+              <span aria-hidden={"true"}>{"✦"}</span>
             </a>
           </div>
           <div className={"story-controls"}>
