@@ -1,6 +1,7 @@
 import Footer from "../components/Footer";
 import GoldenMotion from "../components/GoldenMotion";
 import "../golden/inner.css";
+import "../golden/design-system.css";
 
 export const metadata = {title: "Solutions | Metrova", description: "Explore AI agents, intelligent automation and custom AI solutions shaped around your business.", alternates: { canonical: "/solutions" }};
 

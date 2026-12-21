@@ -2,6 +2,7 @@ import Footer from "../components/Footer";
 import GoldenMotion from "../components/GoldenMotion";
 import ContactForm from "../components/ContactForm";
 import "../golden/inner.css";
+import "../golden/design-system.css";
 
 export const metadata = {title: "Contact | Metrova", description: "Tell us about your idea, your business or the workflow you want to transform.", alternates: { canonical: "/contact" }};
 

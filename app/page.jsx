@@ -1,6 +1,7 @@
 import Footer from "./components/Footer";
 import GoldenMotion from "./components/GoldenMotion";
 import "./golden/home.css";
+import "./golden/design-system.css";
 
 export const metadata = {title: "Metrova — Intelligence that works.", description: "Metrova builds AI agents and intelligent automation solutions for ambitious businesses.", alternates: { canonical: "/" }};
 

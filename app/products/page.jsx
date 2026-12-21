@@ -1,6 +1,7 @@
 import Footer from "../components/Footer";
 import GoldenMotion from "../components/GoldenMotion";
 import "../golden/product.css";
+import "../golden/design-system.css";
 
 export const metadata = {title: "Products | Metrova", description: "Intelligent products built to help businesses create, automate and move faster.", alternates: { canonical: "/products" }};
 

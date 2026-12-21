@@ -1,0 +1,106 @@
+/* Metrova common design system — shared across all five pages.
+   Layout, scroll timing and fibre rendering are owned by their existing files. */
+:root {
+  --mv-font: Sora, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --mv-text: #f5f4f7;
+  --mv-muted: #d9d0c3;
+  --mv-gold: #e7bd64;
+  --mv-title: clamp(2.125rem, 4.15vw, 4.125rem);
+  --mv-section: clamp(1.875rem, 3.35vw, 3.375rem);
+  --mv-subheading: clamp(1.125rem, 1.6vw, 1.375rem);
+  --mv-body: clamp(1rem, 1.15vw, 1.125rem);
+  --mv-button-size: .875rem;
+  --mv-button-height: 48px;
+  --mv-button-padding: 12px 22px;
+  --mv-button-radius: 999px;
+  --mv-primary-bg: linear-gradient(120deg,#f5dfad,#d7a74d);
+  --mv-primary-hover: linear-gradient(120deg,#fff0ce,#e7bb65);
+  --mv-outline: #e7bd6470;
+  font-family: var(--mv-font);
+}
+body {font-family:var(--mv-font);color:var(--mv-text)}
+button,input,textarea,select {font-family:inherit}
+body :is(.story-copy h1,.intro h1,.fibre-page-hero .intro h1,.product-fibre-track .story-hero h1) {
+  font-size:var(--mv-title);font-weight:440;line-height:1.1;letter-spacing:-.045em;color:var(--mv-text);
+}
+body :is(.story-copy h2,.story-chapter h2,.home-section h2,.section h2,.callout h2,.footer-stage .footer-hero h2) {
+  font-size:var(--mv-section);font-weight:440;line-height:1.15;letter-spacing:-.04em;color:var(--mv-text);
+}
+body :is(.home-card h3,.card h3,.solution h3,.contact-path h3,.flow-copy h3) {
+  font-size:var(--mv-subheading);font-weight:550;letter-spacing:-.025em;line-height:1.25;color:var(--mv-text);
+}
+body :is(.story-copy p,.product-fibre-track .story-copy p,.intro p,.home-section p,.section p,.footer-stage .footer-hero p) {
+  font-size:var(--mv-body);font-weight:400;line-height:1.65;color:var(--mv-muted);
+}
+body :is(.story-copy .story-kicker,.eyebrow,.section-label) {
+  font-size:.8125rem;font-weight:550;line-height:1.45;letter-spacing:.14em;color:var(--mv-gold);
+}
+body :is(.fibre-nav .navlink,.top header .navlink,.footer-links a) {font-size:.875rem;font-weight:500;color:var(--mv-muted)}
+body :is(.fibre-nav .navlink,.top header .navlink,.footer-links a):hover {color:var(--mv-text)}
+/* One button base; gold is the primary action and an outline is secondary. */
+body :is(.story-button,.home-btn,.button,.pill,.fibre-nav .contact,.footer-stage .footer-cta,.footer-nav-contact,.story-product-cta .story-button,.form-card .button) {
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:var(--mv-button-height);min-width:0;max-width:100%;
+  padding:var(--mv-button-padding);border:1px solid var(--mv-outline);
+  border-radius:var(--mv-button-radius);font-family:var(--mv-font);
+  font-size:var(--mv-button-size);font-weight:550;line-height:1.25;letter-spacing:0;text-align:center;
+  white-space:normal;text-decoration:none;color:var(--mv-text);
+  background:#231b13e8;box-shadow:none;backdrop-filter:none;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+body :is(.story-button,.home-btn,.button,.pill,.fibre-nav .contact,.footer-stage .footer-cta,.footer-nav-contact):hover {
+  background:#392a19;border-color:var(--mv-gold);transform:translateY(-2px);color:var(--mv-text);
+}
+body :is(.story-button.primary,.story-button.primary.explore-products,.home-btn.primary,.button.primary,.form-card .button.primary,.footer-stage .footer-cta,.fibre-nav .contact,.top header .pill,.product-fibre-track .fibre-nav .contact) {
+  background:var(--mv-primary-bg);color:#241806;border-color:#f4d99f;
+  box-shadow:0 8px 24px #c8985130;padding:var(--mv-button-padding);
+}
+body :is(.story-button.primary,.story-button.primary.explore-products,.home-btn.primary,.button.primary,.form-card .button.primary,.footer-stage .footer-cta,.fibre-nav .contact,.top header .pill,.product-fibre-track .fibre-nav .contact):hover {
+  background:var(--mv-primary-hover);color:#241806;border-color:#fff0ce;
+}
+body :is(.story-button.primary,.story-button.primary.explore-products) span {
+  flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#241806;color:#f9dfa4;font:14px/1 Arial,sans-serif;
+}
+body :is(.channel-row button,.platforms button) {
+  font-family:var(--mv-font);font-size:.875rem;line-height:1.25;font-weight:500;
+  min-height:44px;padding:9px 13px;border-radius:var(--mv-button-radius);
+  background:#231b13e8;border:1px solid var(--mv-outline);color:var(--mv-muted);
+}
+body :is(.channel-row button,.platforms button)[aria-selected="true"] {
+  background:var(--mv-primary-bg);border-color:#f4d99f;color:#241806;
+}
+body :is(.home-card a,.story-skip) {color:var(--mv-gold);border-color:var(--mv-outline);font-weight:500}
+body :is(.home-card a,.story-skip):hover {color:#fff0ce;border-color:#fff0ce}
+body :is(a,button,input,textarea,select):focus-visible {outline:2px solid #f5dfad;outline-offset:4px}
+body :is(button:disabled,[aria-disabled="true"]) {opacity:.6;cursor:not-allowed}
+body :is(.fibre-nav .burger,.top header .burger) {color:var(--mv-text);border:1px solid var(--mv-outline);background:#231b13e8;border-radius:50%;}
+/* Keep dashboard and preview controls compact; these are UI labels, not hero text. */
+body .dash-head .story-button {min-height:44px;font-size:.8125rem;padding:9px 13px}
+body .dash-head .story-kicker {font-size:.75rem;letter-spacing:.09em;color:var(--mv-gold)}
+body :is(.preview-output p,.output p) {font-size:.875rem;line-height:1.6}
+body :is(.sample-note,.small-note,.form-card p) {font-size:.8125rem;line-height:1.5}
+@media (max-width:900px) {
+  :root {
+    --mv-title:clamp(1.875rem,7.4vw,3rem);
+    --mv-section:clamp(1.75rem,7vw,2.75rem);
+    --mv-body:1rem;
+    --mv-button-height:46px;
+    --mv-button-padding:11px 16px;
+  }
+  body :is(.story-copy p,.product-fibre-track .story-copy p){line-height:1.5}
+}
+@media (max-width:480px) {
+  :root {--mv-title:clamp(1.75rem,7.6vw,2.25rem);--mv-section:clamp(1.625rem,7.2vw,2.25rem);--mv-button-padding:10px 13px}
+  body .dash-head .story-kicker {font-size:.6875rem}
+}
+@media (max-width:370px), (max-width:480px) and (max-height:650px) {
+  :root {--mv-title:clamp(1.5625rem,7.3vw,1.875rem);--mv-section:clamp(1.5rem,7vw,1.875rem);--mv-button-height:44px;}
+  body :is(.story-copy p,.product-fibre-track .story-copy p) {font-size:.9375rem;line-height:1.4}
+  body .story-copy .story-kicker {font-size:.6875rem}
+  body .dash-head .story-button {font-size:.75rem;line-height:1.2;padding:8px 10px;min-height:40px}
+}
+@media (orientation:landscape) and (max-width:900px) and (max-height:450px) {
+  body :is(.story-copy h1,.story-copy h2,.product-fibre-track .story-hero h1) {font-size:1.5625rem}
+  body :is(.story-copy p,.product-fibre-track .story-copy p) {font-size:.875rem;line-height:1.35}
+}
+@media (prefers-reduced-motion:reduce) {body :is(.story-button,.home-btn,.button,.pill,.fibre-nav .contact,.footer-cta) {transition:none;}}
