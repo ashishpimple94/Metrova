@@ -13,14 +13,13 @@ export default function GoldenMotion({ home = false }) {
     if (initialized.current) return;
     initialized.current = true;
     async function start() {
+      await import("../golden/shared");
       await import("../golden/energy-engine");
       if (home) {
         await import("../golden/fibres");
-        await import("../golden/shared");
         await import("../golden/content-fibres");
       } else {
         await import("../golden/pages");
-        await import("../golden/shared");
         await import("../golden/content-fibres");
         await import("../golden/fibres");
       }

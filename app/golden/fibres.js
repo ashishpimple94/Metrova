@@ -5,13 +5,6 @@
   if(!track||!canvas)return;
   const blocks=[...document.querySelectorAll('[data-story]')], meter=document.querySelector('.story-meter i');
   const preference=matchMedia('(prefers-reduced-motion: reduce)');
-  const burger=document.querySelector('.burger'),nav=document.querySelector('.navpanel');
-  const closeMenu=()=>{burger.setAttribute('aria-expanded','false');nav.classList.remove('open')};
-  if(!compact){
-  burger.addEventListener('click',()=>{const on=burger.getAttribute('aria-expanded')!=='true';burger.setAttribute('aria-expanded',String(on));nav.classList.toggle('open',on)});
-  document.addEventListener('click',e=>{if(!e.target.closest('header'))closeMenu()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-  }
   const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
   const smooth=(a,b,x)=>{const q=clamp((x-a)/(b-a));return q*q*(3-2*q)};
   const mix=(a,b,t)=>a+(b-a)*t;
@@ -74,10 +67,10 @@
   function activateFallback(){
     const surface=document.createElement('canvas');surface.id='fibres';surface.setAttribute('aria-hidden','true');
     stage.querySelector('#fibres')?.replaceWith(surface);
-    try{renderer=window.MetrovaEnergy.create(surface,{forceCanvas:true});draw=renderer.draw;stage.dataset.renderer=renderer.type}
+    try{renderer=MetrovaEnergy.create(surface,{forceCanvas:true});draw=renderer.draw;stage.dataset.renderer=renderer.type}
     catch(e){console.warn('Metrova fallback:',e);draw=null;stage.dataset.renderer='fallback'}
   }
-  try{renderer=window.MetrovaEnergy.create(canvas);draw=renderer.draw;stage.dataset.renderer=renderer.type}
+  try{renderer=MetrovaEnergy.create(canvas);draw=renderer.draw;stage.dataset.renderer=renderer.type}
   catch(e){console.warn('Metrova energy:',e.message);activateFallback()}
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();activateFallback();schedule()});
   // Scroll determines the chapter; an independent clock animates the fibres at rest.

@@ -26,7 +26,7 @@ export default function Home() {
                 </span>{"METROVA"}
               </a>
               <button className={"burger"} aria-label={"Toggle navigation"} aria-expanded={"false"} aria-controls={"navpanel"}>
-                <span />
+                <span aria-hidden="true" />
               </button>
               <div className={"navpanel"} id={"navpanel"}>
                 <nav className={"mainnav"} aria-label={"Main navigation"}>

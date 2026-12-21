@@ -65,3 +65,29 @@
   else preference.addListener(syncPreference);
   syncPreference();
 })();
+
+/* A single responsive menu controller for all routes. */
+(() => {
+  const burger=document.querySelector('.burger'),nav=document.querySelector('.navpanel');
+  if(!burger||!nav)return;
+  const mobile=matchMedia('(max-width:900px)');
+  const opened=()=>burger.getAttribute('aria-expanded')==='true';
+  function setOpen(value,restoreFocus=false){
+    const on=mobile.matches&&value;
+    burger.setAttribute('aria-expanded',String(on));
+    nav.classList.toggle('open',on);
+    if(!on&&restoreFocus&&mobile.matches)burger.focus();
+    nav.inert=mobile.matches&&!on;
+  }
+  burger.addEventListener('click',()=>setOpen(!opened()));
+  document.addEventListener('click',e=>{
+    if(opened()&&!nav.contains(e.target)&&!burger.contains(e.target))setOpen(false,nav.contains(document.activeElement));
+  });
+  nav.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&opened()){e.preventDefault();setOpen(false,true)}
+  });
+  mobile.addEventListener?.('change',()=>setOpen(false));
+  addEventListener('pageshow',()=>setOpen(false));
+  setOpen(false);
+})();

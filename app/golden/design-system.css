@@ -105,14 +105,77 @@ body :is(.sample-note,.small-note,.form-card p) {font-size:.8125rem;line-height:
 }
 @media (prefers-reduced-motion:reduce) {body :is(.story-button,.home-btn,.button,.pill,.fibre-nav .contact,.footer-cta) {transition:none;}}
 
-/* The Home hero should sit directly on the fibre artwork on phones. */
+
+/* Mobile scroll chapters sit directly on the fibre artwork, without text scrims. */
 @media (max-width:900px) {
-  .fibre-track:not(.product-fibre-track) .story-hero::before {
+  .fibre-track .story-copy::before,
+  .product-fibre-track .story-copy::before {
     content:none;
     background:none;
   }
-  .fibre-track:not(.product-fibre-track) .story-hero,
-  .fibre-track:not(.product-fibre-track) .story-hero :is(h1,p,.story-kicker) {
+  body :is(.fibre-track .story-copy,.fibre-track .story-copy h1,.fibre-track .story-copy h2,.fibre-track .story-copy p,.fibre-track .story-copy .story-kicker,.fibre-page-hero .intro,.fibre-page-hero .intro h1,.fibre-page-hero .intro p,main.content-fibres p,.footer-stage .footer-hero h2,.footer-stage .footer-hero p) {
     text-shadow:none;
+  }
+}
+
+/* One mobile nav animation on every page; only transform and opacity animate. */
+@media (max-width:900px) {
+  body :is(.fibre-nav header .burger,.top header .burger) {
+    transition:background .2s ease,border-color .2s ease,scale .18s ease;
+    padding:0;position:relative;
+  }
+  body :is(.fibre-nav header .burger,.top header .burger):active {scale:.94}
+  body :is(.fibre-nav header .burger,.top header .burger)[aria-expanded="true"] {
+    border-color:var(--mv-gold);background:#392a19;
+  }
+  .burger span,.burger span::before,.burger span::after {
+    width:20px;height:2px;border-radius:2px;display:block;background:var(--mv-text);
+    position:relative;transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .2s ease;
+  }
+  .burger span::before,.burger span::after {
+    content:"";position:absolute;left:0;top:-6px;
+  }
+  .burger span::after {top:6px}
+  .burger[aria-expanded="true"] span {background:transparent}
+  .burger[aria-expanded="true"] span::before {transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded="true"] span::after {transform:translateY(-6px) rotate(-45deg)}
+  body :is(.fibre-nav .navpanel,.top header .navpanel) {
+    display:flex;
+    animation:none;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transform:translateY(-10px) scale(.96);transform-origin:top right;
+    transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s;
+  }
+  body :is(.fibre-nav .navpanel,.top header .navpanel).open {
+    opacity:1;visibility:visible;pointer-events:auto;transform:none;
+    transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s;
+  }
+  body :is(.fibre-nav .navpanel,.top header .navpanel) :is(.mainnav a,.actions a) {
+    opacity:0;transform:translateY(-7px);
+    transition:opacity .14s ease,transform .19s ease;
+    transition-delay:0s;
+  }
+  body :is(.fibre-nav .navpanel,.top header .navpanel).open :is(.mainnav a,.actions a) {
+    opacity:1;transform:none;
+    transition:opacity .22s ease,transform .25s cubic-bezier(.2,.8,.2,1);
+  }
+  body :is(.fibre-nav .navpanel,.top header .navpanel).open .mainnav a:nth-child(1){transition-delay:.035s}
+  body :is(.fibre-nav .navpanel,.top header .navpanel).open .mainnav a:nth-child(2){transition-delay:.07s}
+  body :is(.fibre-nav .navpanel,.top header .navpanel).open .mainnav a:nth-child(3){transition-delay:.105s}
+  body :is(.fibre-nav .navpanel,.top header .navpanel).open .actions a:nth-child(1){transition-delay:.14s}
+  body :is(.fibre-nav .navpanel,.top header .navpanel).open .actions a:nth-child(2){transition-delay:.175s}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce) {
+  .burger,.burger span,.burger span::before,.burger span::after,
+  body :is(.fibre-nav .navpanel,.top header .navpanel),
+  body :is(.fibre-nav .navpanel,.top header .navpanel) :is(.mainnav a,.actions a) {
+    animation:none!important;transition:none!important;
+  }
+}
+
+@media (max-width:900px) {
+  /* The Products header has older, more-specific panel positioning. */
+  body .product-fibre-track .fibre-nav .navpanel {
+    top:calc(100% + 4px);right:0;left:auto;width:min(320px,100%);margin:0;
   }
 }
