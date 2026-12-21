@@ -104,3 +104,15 @@ body :is(.sample-note,.small-note,.form-card p) {font-size:.8125rem;line-height:
   body :is(.story-copy p,.product-fibre-track .story-copy p) {font-size:.875rem;line-height:1.35}
 }
 @media (prefers-reduced-motion:reduce) {body :is(.story-button,.home-btn,.button,.pill,.fibre-nav .contact,.footer-cta) {transition:none;}}
+
+/* The Home hero should sit directly on the fibre artwork on phones. */
+@media (max-width:900px) {
+  .fibre-track:not(.product-fibre-track) .story-hero::before {
+    content:none;
+    background:none;
+  }
+  .fibre-track:not(.product-fibre-track) .story-hero,
+  .fibre-track:not(.product-fibre-track) .story-hero :is(h1,p,.story-kicker) {
+    text-shadow:none;
+  }
+}
