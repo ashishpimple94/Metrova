@@ -258,7 +258,7 @@ function webgl(canvas,allowSoftware){
   let layers=scene(t,time,intro,w/h,data);
   use(targets[0]);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(ribbon);
   gl.uniform1i(U.uCurves,0);gl.uniform2f(U.uSize,w,h);gl.uniform1f(U.uTime,time);gl.uniform1f(U.uDpr,dpr);gl.uniform1f(U.uStory,t);
-  const b=bokeh(time,t,intro,bk);if(b>.001){upload(bk,30);gl.uniform1i(U.uMode,0);gl.uniform1i(U.uType,3);gl.uniform1f(U.uAlpha,b);gl.uniform1f(U.uFocus,6);gl.uniform1f(U.uDof,0);gl.drawArraysInstanced(gl.POINTS,0,1,30)}
+  // Ambient background bokeh disabled.
   for(const l of layers){if(!l.count)continue;upload(data[l.mode],l.count);gl.uniform1i(U.uMode,l.mode);gl.uniform1f(U.uFocus,l.focus);gl.uniform1f(U.uDof,l.dof);gl.uniform1f(U.uAlpha,l.alpha);gl.uniform1i(U.uType,0);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,194,l.count);
    if(l.mode===4){let off=SAMPLES*4,meta=off+4;bk[off]=0;bk[off+1]=w<h?.42:.24;bk[off+2]=6;bk[meta]=Math.min(w,h)*.32/dpr;bk[meta+1]=1.25;upload(bk,1);gl.uniform1i(U.uType,3);gl.uniform1f(U.uAlpha,l.alpha*.48);gl.drawArraysInstanced(gl.POINTS,0,1,1)}
    if(l.dots>.001){gl.uniform1f(U.uAlpha,l.alpha*l.dots);gl.uniform1i(U.uType,2);gl.drawArraysInstanced(gl.POINTS,0,1,l.count);gl.uniform1i(U.uType,1);gl.drawArraysInstanced(gl.POINTS,0,1,l.count)}
@@ -280,7 +280,7 @@ function canvas2d(canvas){
   const layers=scene(t,time,intro,w/h,data),sx=x=>(x+1)*w*.5,sy=y=>(1-y)*h*.5;
   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.fillStyle='#0e0904';ctx.fillRect(0,0,w,h);
   ctx.globalCompositeOperation='lighter';
-  const bo=bokeh(time,t,intro,bk);if(bo>.001)for(let i=0;i<30;i++){const j=i*COLS*4+SAMPLES*4,m=j+4,r=bk[m]*.5;ctx.globalAlpha=bo*bk[m+1]*.65;ctx.drawImage(sprite,sx(bk[j])-r,sy(bk[j+1])-r,r*2,r*2)}
+  // Ambient background bokeh disabled.
   for(const l of layers){
    if(!l.count)continue;const buf=data[l.mode];
    // Shared brightness bands: all strands retained; no per-line gradient construction.
